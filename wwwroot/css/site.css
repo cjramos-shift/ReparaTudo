@@ -1,0 +1,102 @@
+html {
+  font-size: 14px;
+}
+
+main {
+  min-height: 70vh;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+
+/* Background */
+.bg-amarelo-claro {
+  background-color: #FFF5E0;
+}
+
+.bg-azul-escuro {
+  background-color: #143D73;
+}
+
+.bg-amarelo-escuro {
+  background-color: #FFBA5B;
+}
+
+.bg-index-imagem {
+  background-image: url('/images/background/manutencao_background.jpg');
+  background-repeat: no-repeat;
+  /* Não repetir a imagem */
+  background-position: center;
+  /* Centraliza a imagem */
+  background-size: cover;
+  /* Ajusta a imagem para cobrir todo o elemento */
+  /*background-attachment: fixed; */
+  /* Faz a imagem rolar com a página (opcional) */
+}
+
+.bg-transparente {
+  background-color: rgba(255, 255, 255, 0.5);
+  /* Branco com opacidade de 80% */
+  border-radius: 8px;
+  /* Arredonda os cantos da div */
+  padding: 20px;
+  /* Espaço interno */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  /* Sombra suave para destaque */
+}
+
+.bg-cinza-claro {
+  background-color: #f5f5f5;
+}
+
+/* Background */
+
+
+/* Fonte */
+.font-azul-escuro {
+  color: #143D73;
+
+}
+
+a.font-azul-escuro:hover {
+  text-decoration: none;
+  color: #FFBA5B;
+}
+
+.font-amarelo-escuro {
+  color: #FFBA5B;
+}
+
+.font-amarelo-claro {
+  color: #FFF5E0;
+}
+
+/* Fonte */
+
+
+/* Botões */
+.btn-orcamento {
+  color: #143D73;
+  font-weight: bolder;
+  background-color: #FFBA5B;
+}
+
+.btn-orcamento:hover {
+  color: #FFBA5B;
+  background-color: #143D73;
+}
+
+/* Botões */

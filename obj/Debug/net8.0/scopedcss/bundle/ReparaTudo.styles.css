@@ -1,0 +1,54 @@
+/* _content/ReparaTudo/Views/Shared/_Layout.cshtml.rz.scp.css */
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+*[b-mtgwzcdbep]{
+  font-family: "Phudu", sans-serif;
+}
+
+
+/* Componentes */
+a.navbar-brand[b-mtgwzcdbep] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-mtgwzcdbep] {
+  color: #0077cc;
+}
+
+button.accept-policy[b-mtgwzcdbep] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+/* Componentes */
+
+/* Nav */
+.nav-pills .nav-link.active[b-mtgwzcdbep], .nav-pills .show > .nav-link[b-mtgwzcdbep] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+/* Nav */
+
+
+/* Border */
+.border-top[b-mtgwzcdbep] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-mtgwzcdbep] {
+  border-bottom: 1px solid #e5e5e5;
+}
+/* Border */
+
+
+.box-shadow[b-mtgwzcdbep] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+.footer[b-mtgwzcdbep] {
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+}

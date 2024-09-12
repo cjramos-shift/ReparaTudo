@@ -1,0 +1,183 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+<link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+
+<div class="bg-index-imagem">
+    <div class="d-flex justify-content-center align-items-center vh-70 text-center">
+        <div class="bg-transparente">
+            <h1 class="font-azul-escuro"><b>Repara Tudo</b></h1>
+            <p>Precisa de reparos?</p>
+        </div>
+    </div>
+</div>
+
+@* Exibe apenas em telas pequenas *@
+<div class="d-block d-md-none">
+    <section class="service-steps">
+        <div class="row">
+            <div class="col-12">
+                <div class="intro">
+                    <h4>Entre em contato</h4>
+                    <h2>Como solicitar nossos serviços</h2>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">
+                    <img src="/images/icon/um.png" alt="Icon">
+                </div>
+                <div class="step-content">
+                    <h3>Clique no botão "Solicitar orçamento"</h3>
+                    <p>
+                        Ele irá exibir um formulário para preenchimento.
+                        <br>
+                        Assim que os dados forem preenchidos, será gerado uma demanda no nosso sistema.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">
+                    <img src="/images/icon/dois.png" alt="Icon">
+                </div>
+                <div class="step-content">
+                    <h3>Aguarde contato</h3>
+                    <p>
+                        Um dos nossos técnicos entrará em contato com você, por celular, WhatsApp ou e-mail, agendado um
+                        horário de serviço.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">
+                    <img src="/images/icon/tres.png" alt="Icon">
+                </div>
+                <div class="step-content">
+                    <h3>Prontinho!</h3>
+                    <p>Serviço concluído! Agora é só avaliar nosso serviço. Estamos a disposição para qualquer novo
+                        problema.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+@* Exibe apenas em telas médias ou maiores *@
+<div class="d-none d-md-block">
+    <section class="service-steps">
+        <div class="steps-container">
+            <div class="intro">
+                <h4>Entre em contato</h4>
+                <h2>Como solicitar nossos serviços</h2>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">
+                    <img src="/images/icon/um.png" alt="Icon">
+                </div>
+                <div class="step-content">
+                    <h3>Clique no botão "Solicitar orçamento"</h3>
+                    <p>
+                        Ele irá exibir um formulário para preenchimento.
+                        <br>
+                        Assim que os dados forem preenchidos, será gerado uma demanda no nosso sistema.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">
+                    <img src="/images/icon/dois.png" alt="Icon">
+                </div>
+                <div class="step-content">
+                    <h3>Aguarde contato</h3>
+                    <p>
+                        Um dos nossos técnicos entrará em contato com você, por celular, WhatsApp ou e-mail, agendado um
+                        horário de serviço.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">
+                    <img src="/images/icon/tres.png" alt="Icon">
+                </div>
+                <div class="step-content">
+                    <h3>Prontinho!</h3>
+                    <p>Serviço concluído! Agora é só avaliar nosso serviço. Estamos a disposição para qualquer novo
+                        problema.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlighted-area">
+            <img id="iconIlustracao" src="/images/site/eletricista.jpg" class="img-fluid p-2 bg-branco-opaco">
+        </div>
+    </section>
+</div>
+
+<div>
+    <div class="row no-gutters">
+        <div class="col-md-4">
+            <div class="position-relative">
+                <img src="/images/site/encanador.jpg" class="img-fluid" alt="Encanamento">
+                <div class="overlay d-flex align-items-center justify-content-center">
+                    <h4 class="text-white">Hidráulico</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="position-relative">
+                <img src="/images/site/instalador.jpg" class="img-fluid" alt="Serviço de instalação">
+                <div class="overlay d-flex align-items-center justify-content-center">
+                    <h4 class="text-white">Serviço de instalação</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="position-relative">
+                <img src="/images/site/marceneiro.jpg" class="img-fluid" alt="Marcenaria">
+                <div class="overlay d-flex align-items-center justify-content-center">
+                    <h4 class="text-white">Marcenaria</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="position-relative">
+                <img src="/images/site/pedreiro.jpg" class="img-fluid" alt="Pedreiro">
+                <div class="overlay d-flex align-items-center justify-content-center">
+                    <h4 class="text-white">Reparos e reformas em geral</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="position-relative">
+                <img src="/images/site/vidraceiro.jpg" class="img-fluid" alt="Vidraçaria">
+                <div class="overlay d-flex align-items-center justify-content-center">
+                    <h4 class="text-white">Vidraçaria</h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="position-relative">
+                <img src="/images/site/pintor.jpg" class="img-fluid" alt="Pintor">
+                <div class="overlay d-flex align-items-center justify-content-center">
+                    <div class="text-center">
+                        <h4 class="text-white">Pintura</h4>
+                        <a href="#" class="btn btn-orcamento mt-2">Saiba mais</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <a href="https://www.flaticon.com/br/icones-gratis/manutencao" title="manutenção ícones">Manutenção ícones criados
+por
+Eucalyp - Flaticon</a>
+<br>
+<a href="https://www.flaticon.com/br/icones-gratis/numero-1" title="número 1 ícones">Número 1 ícones criados por Freepik
+- Flaticon</a> *@
