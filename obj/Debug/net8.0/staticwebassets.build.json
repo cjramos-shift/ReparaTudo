@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "XxMHQs+AtTmwpycGSPLvM5kPOT7Bqx/Zumo8sfQ5UaY=",
+  "Hash": "NNrFgr7xrE2Hbu9AE4Lcz+iT6BWHAy4wP6lkPN5nbOo=",
   "Source": "ReparaTudo",
   "BasePath": "_content/ReparaTudo",
   "Mode": "Default",
@@ -224,6 +224,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/images/icon/Logo.png"
+    },
+    {
+      "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/images/icon/seta_baixo.png",
+      "SourceId": "ReparaTudo",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/",
+      "BasePath": "_content/ReparaTudo",
+      "RelativePath": "images/icon/seta_baixo.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/images/icon/seta_baixo.png"
     },
     {
       "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/images/icon/tres.png",

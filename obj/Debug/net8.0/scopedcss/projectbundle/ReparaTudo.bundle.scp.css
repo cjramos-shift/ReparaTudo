@@ -6,7 +6,6 @@ for details on configuring this project to bundle and minify static web assets. 
   font-family: "Phudu", sans-serif;
 }
 
-
 /* Componentes */
 a.navbar-brand[b-mtgwzcdbep] {
   white-space: normal;
@@ -14,9 +13,9 @@ a.navbar-brand[b-mtgwzcdbep] {
   word-break: break-all;
 }
 
-a[b-mtgwzcdbep] {
+/* a {
   color: #0077cc;
-}
+} */
 
 button.accept-policy[b-mtgwzcdbep] {
   font-size: 1rem;

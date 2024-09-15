@@ -28,3 +28,4 @@
 /home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/obj/Debug/net8.0/ReparaTudo.pdb
 /home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/obj/Debug/net8.0/ReparaTudo.genruntimeconfig.cache
 /home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/obj/Debug/net8.0/ref/ReparaTudo.dll
+/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/obj/Debug/net8.0/ReparaTudo.sourcelink.json

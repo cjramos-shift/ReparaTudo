@@ -41,6 +41,10 @@
       "PackagePath": "staticwebassets/images/icon/instagram.svg"
     },
     {
+      "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/images/icon/seta_baixo.png",
+      "PackagePath": "staticwebassets/images/icon/seta_baixo.png"
+    },
+    {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/images/icon/tres.png",
       "PackagePath": "staticwebassets/images/icon/tres.png"
     },

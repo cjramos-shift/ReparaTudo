@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReparaTudo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b45e066221b0ca3a3c85202abf94f6a219d0708")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReparaTudo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReparaTudo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
