@@ -23,6 +23,17 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult About()
+    {
+        return View();
+    }
+
+    public ActionResult PartialViewAction(string viewName)
+    {
+        // Aqui você pode passar um modelo para a partial view, se necessário
+        return PartialView(viewName);
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

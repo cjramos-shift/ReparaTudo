@@ -43,11 +43,15 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link font-azul-escuro" asp-area="" asp-controller="Home"
-                                asp-action="Privacy">Privacidade</a>
+                                asp-action="About">Sobre</a>
                         </li>
                         <li class="nav-item">
-                            <button class="btn btn-orcamento" asp-area="" asp-controller="Orcamento"
-                                asp-action="SolicitaOrcamento">Solicitar Orçamento</button>
+                            @* <button class="btn btn-orcamento" asp-area="" asp-controller="Orcamento"
+                            asp-action="SolicitaOrcamento">Solicitar Orçamento</button> *@
+                            <button id="btnOpenModal" class="btn btn-orcamento"
+                                data-url="@Url.Action("PartialViewAction", "Home")" data-partial="_SolicitaOrcamento">
+                                Solicitar Orçamento
+                            </button>
                         </li>
                     </ul>
                 </div>
@@ -61,32 +65,42 @@
         </main>
     </div>
 
-    <footer class="bg-cinza-claro footer text-muted bg-white text-decoration-none">
-        <div class="container-fluid">
+    <footer class="pt-3 bg-cinza-claro footer text-muted bg-white border border-grey">
+        <div class="container">
             <div class="row">
-                <div class="col-md-10">
-                    <h5>Serviços diversos</h5>
-                    <div class="d-flex flex-column">
-                        <a class="d-block font-azul-escuro" asp-area="" asp-controller="Home"
-                            asp-action="Privacy">Reparos e Reformas em Geral</a>
-                        <a class="d-block font-azul-escuro" asp-area="" asp-controller="Home"
-                            asp-action="Privacy">Reparos Elétricos</a>
-                        <a class="d-block font-azul-escuro" asp-area="" asp-controller="Home"
-                            asp-action="Privacy">Serviços Hidráulicos</a>
-                        <a class="d-block font-azul-escuro" asp-area="" asp-controller="Home"
-                            asp-action="Privacy">Serviços de Pintura</a>
-                        <a class="d-block font-azul-escuro" asp-area="" asp-controller="Home"
-                            asp-action="Privacy">Serviços de Instalação</a>
-                    </div>
-
+                <!-- Logo and description -->
+                <div class="col-md-3">
+                    <h3 class="logo font-amarelo-escuro">Repara Tudo</h3>
                 </div>
-                <div class="col-md-2">
+                <!-- Navigation Links -->
+                <div class="col-md-3">
+                    <h5 class="font-amarelo-escuro">Navegação</h5>
+                    <ul class="list-unstyled">
+                        <li><a class="text-decoration-none font-azul-escuro" href="/Home/Index#ReparaTudo">Inicio</a>
+                        </li>
+                        <li><a class="text-decoration-none font-azul-escuro" href="/Home/Index#ComoSolicitar">Ajuda</a>
+                        </li>
+                        <li><a class="text-decoration-none font-azul-escuro" href="/Home/Index#Servicos">Serviços</a>
+                        </li>
+                        <li><a class="text-decoration-none font-azul-escuro" asp-area="" asp-controller="Home"
+                                asp-action="About">Sobre</a></li>
+                        <li><a class="text-decoration-none font-azul-escuro" asp-area="" asp-controller="Home"
+                                asp-action="Privacy">Política de privacidade</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-md-3 contact-info">
+                    <h5 class="font-amarelo-escuro">Contato</h5>
+                    <p><a class="font-azul-escuro" href="mailto:email@email.com">email@email.com</a></p>
+                </div>
+
+                <div class="col-md-3">
                     <div class="d-flex justify-content-center align-items-center">
                         <img class="m-1" src="/images/icon/instagram.svg" alt="Instagram" width="40">
                         <img class="m-1" src="/images/icon/whatsapp.svg" alt="WhatsApp" width="40">
                         <img class="m-1" src="/images/icon/facebook.svg" alt="Facebook" width="40">
                     </div>
-
                 </div>
             </div>
             <hr>
@@ -94,9 +108,6 @@
                 <div class="col-10 align-self-start">
                     &copy; 2024 - ReparaTudo - <a class="font-azul-escuro" asp-area="" asp-controller="Home"
                         asp-action="Privacy">Privacidade</a>
-                </div>
-                <div class="col-2 align-self-end text-center">
-                    developed by <a href="https://www.linkedin.com/in/claudiojcramos/" target="_blank">Cláudio Ramos</a>
                 </div>
             </div>
         </div>

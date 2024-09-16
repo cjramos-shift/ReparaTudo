@@ -119,6 +119,35 @@
     </section>
 </div>
 
+@* <div>
+<button id="btnOpenModal" class="btn btn-primary" data-url="@Url.Action("PartialViewAction", "Home")"
+data-partial="_SolicitaOrcamento">
+Abrir Modal
+</button>
+</div> *@
+
+<!-- Modal -->
+<div class="modal fade" id="dynamicModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalLabel">Precisa de ajuda? Entre em contato conosco</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body" id="modalContent">
+                <!-- Conteúdo carregado dinamicamente -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-success">Enviar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 <div id="Servicos">
     <div class="row no-gutters">
         <div class="col-md-4">
@@ -174,10 +203,3 @@
         </div>
     </div>
 </div>
-
-@* <a href="https://www.flaticon.com/br/icones-gratis/manutencao" title="manutenção ícones">Manutenção ícones criados
-por
-Eucalyp - Flaticon</a>
-<br>
-<a href="https://www.flaticon.com/br/icones-gratis/numero-1" title="número 1 ícones">Número 1 ícones criados por Freepik
-- Flaticon</a> *@
