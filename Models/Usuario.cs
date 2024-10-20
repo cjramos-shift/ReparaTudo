@@ -1,0 +1,35 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace ReparaTudo;
+
+[Table("USUARIO")]
+public class Usuario
+{
+    [Key]
+    [Column("ID")]
+    public int Id { get; set; }
+
+    [MaxLength(45)]
+    [Column("LOGIN")]
+    public string Login { get; set; }
+
+    [MaxLength(100)]
+    [Column("SENHA")]
+    public string Senha { get; set; }
+
+    [MaxLength(100)]
+    [Column("EMAIL")]
+    public string Email { get; set; }
+
+    [MaxLength(150)]
+    [Column("NOME")]
+    public string Nome { get; set; }
+
+    [MaxLength(20)]
+    [Column("TELEFONE")]
+    public string Telefone { get; set; }
+
+    [Column("DT_CRIACAO")]
+    public DateTime DataCriacao { get; set; } = DateTime.Now;
+}
