@@ -10,7 +10,7 @@ $(document).ready(function () {
         $.ajax({
             url: url,
             type: 'GET',
-            data: { viewName: viewName},
+            data: { viewName: viewName },
             success: function (data) {
                 $('#modalContent').html(data); // Insere o conteúdo no corpo do modal
                 $('#dynamicModal').modal('show'); // Exibe o modal
