@@ -13,6 +13,10 @@
       "PackagePath": "staticwebassets/css/site.css"
     },
     {
+      "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/css/solicitaOrcamento.css",
+      "PackagePath": "staticwebassets/css/solicitaOrcamento.css"
+    },
+    {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/favicon.ico",
       "PackagePath": "staticwebassets/favicon.ico"
     },
@@ -91,6 +95,10 @@
     {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/site.js",
       "PackagePath": "staticwebassets/js/site.js"
+    },
+    {
+      "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/solicitaOrcamento.js",
+      "PackagePath": "staticwebassets/js/solicitaOrcamento.js"
     },
     {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/lib/bootstrap/LICENSE",
@@ -311,6 +319,10 @@
     {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/lib/jquery/dist/jquery.js",
       "PackagePath": "staticwebassets/lib/jquery/dist/jquery.js"
+    },
+    {
+      "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/lib/jquery/dist/jquery.mask.min.js",
+      "PackagePath": "staticwebassets/lib/jquery/dist/jquery.mask.min.js"
     },
     {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/lib/jquery/dist/jquery.min.js",

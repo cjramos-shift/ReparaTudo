@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Repara Tudo</title>
+    <link rel="stylesheet" href="../lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ReparaTudo.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <img src="../images/icon/Logo.png" alt="Repara Tudo - Serviços e Reparos" />
+            </div>
+            <nav class="menu">
+                <ul>
+                    <li>
+                        <a asp-area="" asp-controller="Adm" asp-action="Default">Ordem de serviço</a>
+                    </li>
+                    @if (User.FindFirst("Profile")?.Value == "Adm")
+                    {
+                        <li>
+                            <a asp-area="" asp-controller="Adm" asp-action="Parametro">Parâmetro</a>
+                        </li>
+                        <li>
+                            <a asp-area="" asp-controller="Adm" asp-action="Cliente">Cliente</a>
+                        </li>
+                        <li>
+                            <a asp-area="" asp-controller="Adm" asp-action="Usuario">Usuário</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+            <div>
+                <img src="../images/icon/user.png" alt="Usuário" class="user-icon" />
+                <p>Bem-vindo, @User.FindFirst("FullName")?.Value</p>
+                <p>Perfil: @User.FindFirst("Profile")?.Value</p>
+            </div>
+        </div>
+    </header>
+
+    <main role="main" class="container-fluid w-100">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>&copy; 2024 - Repara Tudo</p>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

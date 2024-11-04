@@ -1,0 +1,31 @@
+@{
+    Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+}
+
+@model IEnumerable<OcorrenciaViewModel>
+
+<h2>Lista de Ocorrências</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Numero da Ocorrência</th>
+            <th>Status</th>
+            <th>Responsável</th>
+            <th>Cliente</th>
+            <th>Descrição do Histórico</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OcorrenciaId</td>
+                <td>@item.Status</td>
+                <td>@item.Responsavel</td>
+                <td>@item.Cliente</td>
+                <td>@item.HistoricoDescricao</td>
+            </tr>
+        }
+    </tbody>
+</table>

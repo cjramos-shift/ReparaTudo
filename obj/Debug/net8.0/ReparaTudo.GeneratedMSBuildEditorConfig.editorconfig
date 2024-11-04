@@ -18,6 +18,26 @@ build_property.GenerateRazorMetadataSourceChecksumAttributes =
 build_property.MSBuildProjectDirectory = /home/cjramos/snap/projetos/vscode-workspace/ReparaTudo
 build_property._RazorSourceGeneratorDebug = 
 
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Cliente.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL0NsaWVudGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL0RlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL0xvZ2luLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Parametro.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL1BhcmFtZXRyby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Usuario.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL1VzdWFyaW8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Home/About.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9BYm91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -49,6 +69,10 @@ build_metadata.AdditionalFiles.CssScope =
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Shared/Adm/_LayoutAdm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0FkbS9fTGF5b3V0QWRtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-p6rxc5celg
 
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s

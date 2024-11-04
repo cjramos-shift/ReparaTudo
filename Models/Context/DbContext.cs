@@ -9,7 +9,7 @@ namespace ReparaTudo
         {
         }
 
-        // Defina as suas tabelas aqui
+        // Definido as tabelas aqui
         public DbSet<Anexo> ANEXO { get; set; }
         public DbSet<Cliente> CLIENTE { get; set; }
         public DbSet<Endereco> ENDERECO { get; set; }

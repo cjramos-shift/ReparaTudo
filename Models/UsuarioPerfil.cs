@@ -15,4 +15,7 @@ public class UsuarioPerfil
 
     [Column("PERFIL")]
     public int IdPerfil { get; set; }
+    
+    // public Usuario? Usuario { get; set; }  // Propriedade de navegação
+    // public Perfil? Perfil { get; set; }    // Propriedade de navegação
 }

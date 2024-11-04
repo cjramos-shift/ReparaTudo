@@ -1,10 +1,12 @@
 using System.Diagnostics;
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ReparaTudo.Models;
 
 namespace ReparaTudo.Controllers;
 
+[AllowAnonymous]
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
@@ -107,17 +109,19 @@ public class HomeController : Controller
 
             var ocorrenciaHistorico = new OcorrenciaHistorico
             {
-                IdHistorico = idHistorico,
-                IdOcorrencia = idOcorrencia
+                Historico = idHistorico,
+                Ocorrencia = idOcorrencia
             };
 
             _context.OCORRENCIA_HISTORICO.Add(ocorrenciaHistorico);
             _context.SaveChanges();
 
-            return Content("Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato.");
+            return View("Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato.");
         }
-
-        return Content("Ocorreu um erro ao salvar suas informações, caso o erro persista, entre em contato conosco.");
+        else
+        {
+            return View("Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
+        }
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

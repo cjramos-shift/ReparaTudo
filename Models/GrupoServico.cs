@@ -15,4 +15,6 @@ public class GrupoServico
 
     [Column("SERVICO")]
     public int IdServico { get; set; }
+    // public Grupo? Grupo { get; set; }  // Propriedade de navegação
+    // public Servico? Servico { get; set; }    // Propriedade de navegação
 }

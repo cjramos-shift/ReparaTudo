@@ -15,4 +15,6 @@ public class EnderecoCliente
 
     [Column("CLIENTE")]
     public int IdCliente { get; set; }
+    // public Endereco? Endereco { get; set; }  // Propriedade de navegação
+    // public Cliente? Cliente { get; set; }    // Propriedade de navegação
 }

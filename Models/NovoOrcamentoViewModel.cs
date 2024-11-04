@@ -7,7 +7,7 @@ public class NovoOrcamentoViewModel
     [MaxLength(100)]
     public string nome { get; set; }
 
-    [MaxLength(11)]
+    [MaxLength(14)]
     public string cpf { get; set; }
 
     [MaxLength(20)]

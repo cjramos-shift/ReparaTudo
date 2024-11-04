@@ -11,11 +11,15 @@ public class OcorrenciaHistorico
     public int Id { get; set; }
 
     [Column("OCORRENCIA")]
-    public int IdOcorrencia { get; set; }
+    public int Ocorrencia { get; set; }
 
     [Column("HISTORICO")]
-    public int IdHistorico { get; set; }
+    public int Historico { get; set; }
 
     [Column("ANEXO")]
-    public int? IdAnexo { get; set; }
+    public int? Anexo { get; set; }
+
+    // public Ocorrencia? OcorrenciaNavigation { get; set; }  // Propriedade de navegação
+    // public Historico? HistoricoNavigation { get; set; }    // Propriedade de navegação
+    
 }

@@ -22,7 +22,7 @@ public class Cliente
 
     [MaxLength(20)]
     [Column("TELEFONE")]
-    public string Telefone { get; set; }
+    public string? Telefone { get; set; }
 
     [MaxLength(20)]
     [Column("CELULAR")]
@@ -31,7 +31,7 @@ public class Cliente
     [Required(ErrorMessage = "E-mail Inválido")]
     [MaxLength(50)]
     [Column("EMAIL")]
-    public string Email { get; set; }
+    public string? Email { get; set; }
 
     [Column("ATIVO")]
     public bool Ativo { get; set; }

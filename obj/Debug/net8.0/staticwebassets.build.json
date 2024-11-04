@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "NNrFgr7xrE2Hbu9AE4Lcz+iT6BWHAy4wP6lkPN5nbOo=",
+  "Hash": "Tqm6i3c/oZtAG4YwjLVh1nVEJEPZa0512dMZOpNu06U=",
   "Source": "ReparaTudo",
   "BasePath": "_content/ReparaTudo",
   "Mode": "Default",
@@ -91,6 +91,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/css/site.css"
+    },
+    {
+      "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/css/solicitaOrcamento.css",
+      "SourceId": "ReparaTudo",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/",
+      "BasePath": "_content/ReparaTudo",
+      "RelativePath": "css/solicitaOrcamento.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/solicitaOrcamento.css"
     },
     {
       "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/favicon.ico",
@@ -471,6 +490,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/js/site.js"
+    },
+    {
+      "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/solicitaOrcamento.js",
+      "SourceId": "ReparaTudo",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/",
+      "BasePath": "_content/ReparaTudo",
+      "RelativePath": "js/solicitaOrcamento.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/js/solicitaOrcamento.js"
     },
     {
       "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css",
@@ -1497,6 +1535,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/lib/jquery/dist/jquery.js"
+    },
+    {
+      "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/lib/jquery/dist/jquery.mask.min.js",
+      "SourceId": "ReparaTudo",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/",
+      "BasePath": "_content/ReparaTudo",
+      "RelativePath": "lib/jquery/dist/jquery.mask.min.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/lib/jquery/dist/jquery.mask.min.js"
     },
     {
       "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/lib/jquery/dist/jquery.min.js",

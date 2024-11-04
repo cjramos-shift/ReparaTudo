@@ -14,21 +14,21 @@ public class Usuario
     [Column("LOGIN")]
     public string Login { get; set; }
 
-    [MaxLength(100)]
+    [MaxLength(15)]
     [Column("SENHA")]
     public string Senha { get; set; }
 
     [MaxLength(100)]
     [Column("EMAIL")]
-    public string Email { get; set; }
+    public string? Email { get; set; }
 
     [MaxLength(150)]
     [Column("NOME")]
-    public string Nome { get; set; }
+    public string? Nome { get; set; }
 
     [MaxLength(20)]
     [Column("TELEFONE")]
-    public string Telefone { get; set; }
+    public string? Telefone { get; set; }
 
     [Column("DT_CRIACAO")]
     public DateTime DataCriacao { get; set; } = DateTime.Now;
