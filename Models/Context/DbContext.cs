@@ -25,6 +25,7 @@ namespace ReparaTudo
         public DbSet<Usuario> USUARIO { get; set; }
         public DbSet<UsuarioPerfil> USUARIO_PERFIL { get; set; }
         public DbSet<Log> LOG { get; set; }
+        public DbSet<Parametro> PARAMETRO { get; set; }
 
         // Views
         public DbSet<V_HistoricoOcorrencia> V_HISTORICO_OCORRENCIA { get; set; }
