@@ -27,27 +27,6 @@ public class AdmController : Controller
     {
         int pageNumber = page ?? 1; // Página atual ou 1 como padrão
 
-        // var ocorrencias = (from oh in _context.OCORRENCIA_HISTORICO
-        //                    join o in _context.OCORRENCIA on oh.Ocorrencia equals o.Id
-        //                    join u in _context.USUARIO on o.IdResponsavel equals u.Id into responsavelOcorrencia
-        //                    from u in responsavelOcorrencia.DefaultIfEmpty()
-        //                    join s in _context.STATUS on o.IdStatus equals s.Id
-        //                    join h in _context.HISTORICO on oh.Historico equals h.Id
-        //                    join ec in _context.ENDERECO_CLIENTE on o.IdEnderecoCliente equals ec.Id
-        //                    join c in _context.CLIENTE on ec.IdCliente equals c.Id
-        //                    //where o.DataCriacao >= DateTime.Now.AddDays(-30)
-        //                    orderby o.DataCriacao descending
-        //                    select new OcorrenciaViewModel
-        //                    {
-        //                        IdOcorrencia = o.Id,
-        //                        IdHistorico = h.Id,
-        //                        Status = s.Descricao,
-        //                        Responsavel = u.Nome,
-        //                        Cliente = c.Nome,
-        //                        HistoricoDescricao = h.Descricao,
-        //                        DataCriacao = o.DataCriacao
-        //                    }).ToPagedList(pageNumber, pageSize);
-
         var ocorrencias = (from oh in _context.OCORRENCIA_HISTORICO
                            join o in _context.OCORRENCIA on oh.Ocorrencia equals o.Id
                            join u in _context.USUARIO on o.IdResponsavel equals u.Id into responsavelOcorrencia
@@ -180,9 +159,8 @@ public class AdmController : Controller
         return Json(servicos);
     }
 
-
-    [HttpPost]
     [Authorize]
+    [HttpPost]
     public IActionResult SalvaOcorrencia(OcorrenciaViewModel ocorrencia)
     {
         if (true)
