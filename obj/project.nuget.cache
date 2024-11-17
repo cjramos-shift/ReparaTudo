@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "QYnnNu1wzhc=",
+  "dgSpecHash": "wcwps9tChIQ=",
   "success": true,
   "projectFilePath": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/ReparaTudo.csproj",
   "expectedPackageFiles": [
@@ -43,6 +43,8 @@
     "/home/cjramos/.nuget/packages/system.runtime.compilerservices.unsafe/6.0.0/system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
     "/home/cjramos/.nuget/packages/system.text.encoding.codepages/6.0.0/system.text.encoding.codepages.6.0.0.nupkg.sha512",
     "/home/cjramos/.nuget/packages/system.threading.channels/6.0.0/system.threading.channels.6.0.0.nupkg.sha512",
+    "/home/cjramos/.nuget/packages/x.pagedlist/10.5.7/x.pagedlist.10.5.7.nupkg.sha512",
+    "/home/cjramos/.nuget/packages/x.pagedlist.mvc.core/10.5.7/x.pagedlist.mvc.core.10.5.7.nupkg.sha512",
     "/home/cjramos/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.10/microsoft.aspnetcore.app.ref.8.0.10.nupkg.sha512",
     "/home/cjramos/.nuget/packages/microsoft.netcore.app.host.linux-x64/8.0.10/microsoft.netcore.app.host.linux-x64.8.0.10.nupkg.sha512",
     "/home/cjramos/.nuget/packages/microsoft.netcore.app.ref/8.0.10/microsoft.netcore.app.ref.8.0.10.nupkg.sha512"

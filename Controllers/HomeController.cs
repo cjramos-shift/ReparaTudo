@@ -1,7 +1,9 @@
 using System.Diagnostics;
+using System.Linq;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Http;
 using ReparaTudo.Models;
 
 namespace ReparaTudo.Controllers;
@@ -45,46 +47,89 @@ public class HomeController : Controller
     {
         if (ModelState.IsValid)
         {
-            var cliente = new Cliente
+            // Formata o CPF para remover caracteres especiais
+            string cpfFormatado = Regex.Replace(model.cpf, @"\D", "");
+
+            // Verifica se o cliente já existe no banco de dados
+            var clienteExistente = _context.CLIENTE.FirstOrDefault(e => e.CPF == cpfFormatado);
+
+            int idCliente;
+
+            if (clienteExistente == null)
             {
-                Nome = model.nome,
-                CPF = Regex.Replace(model.cpf, @"\D", ""),
-                Telefone = model.telefone,
-                Celular = model.celular,
-                Email = model.email
-            };
+                var cliente = new Cliente
+                {
+                    Nome = model.nome,
+                    CPF = cpfFormatado,
+                    Telefone = model.telefone,
+                    Celular = model.celular,
+                    Email = model.email
+                };
 
-            _context.CLIENTE.Add(cliente);
-            _context.SaveChanges();
+                _context.CLIENTE.Add(cliente);
+                _context.SaveChanges();
 
-            int idCliente = cliente.Id;
+                idCliente = cliente.Id;
+            }
+            else
+                idCliente = clienteExistente.Id;
 
-            var endereco = new Endereco
+            // Formata o CEP para remover caracteres especiais
+            string cepFormatado = Regex.Replace(model.cep, @"\D", "");
+
+            // Verifica se o endereço atrelhado ao cliente já existe no banco de dados
+            // var enderecoExistente = _context.ENDERECO.
+            //     Join(_context.ENDERECO_CLIENTE,
+            //     e => e.Id,
+            //     ec => ec.IdCliente,
+            //     (e, ec) => new { Endereco = e, EnderecoCliente = ec }).
+            //     Where(result => result.EnderecoCliente.IdCliente == idCliente && result.Endereco.CEP == cepFormatado && result.Endereco.Numero == model.numero).
+            //     Select(result => new { result.EnderecoCliente.Id }).
+            //     FirstOrDefault();
+
+            var enderecoExistente = (from e in _context.ENDERECO
+                                     join ec in _context.ENDERECO_CLIENTE on e.Id equals ec.IdEndereco
+                                     join c in _context.CLIENTE on ec.IdCliente equals c.Id
+                                     where e.CEP == cepFormatado && c.Id == idCliente
+                                     select new
+                                     {
+                                         ec.Id
+                                     }).FirstOrDefault();
+
+            int idEnderecoCliente;
+
+            if (enderecoExistente == null)
             {
-                CEP = Regex.Replace(model.cep, @"\D", ""),
-                Estado = model.estado,
-                Cidade = model.cidade,
-                Logradouro = model.logradouro,
-                Complemento = model.complemento,
-                Bairro = model.bairro,
-                Numero = model.numero
-            };
+                var endereco = new Endereco
+                {
+                    CEP = cepFormatado,
+                    Estado = model.estado,
+                    Cidade = model.cidade,
+                    Logradouro = model.logradouro,
+                    Complemento = model.complemento,
+                    Bairro = model.bairro,
+                    Numero = model.numero,
+                    Ativo = true
+                };
 
-            _context.ENDERECO.Add(endereco);
-            _context.SaveChanges();
+                _context.ENDERECO.Add(endereco);
+                _context.SaveChanges();
 
-            int idEndereco = endereco.Id;
+                int idEndereco = endereco.Id;
 
-            var enderecoCliente = new EnderecoCliente
-            {
-                IdCliente = idCliente,
-                IdEndereco = idEndereco
-            };
+                var enderecoCliente = new EnderecoCliente
+                {
+                    IdCliente = idCliente,
+                    IdEndereco = idEndereco
+                };
 
-            _context.ENDERECO_CLIENTE.Add(enderecoCliente);
-            _context.SaveChanges();
+                _context.ENDERECO_CLIENTE.Add(enderecoCliente);
+                _context.SaveChanges();
 
-            int idEnderecoCliente = enderecoCliente.Id;
+                idEnderecoCliente = enderecoCliente.Id;
+            }
+            else
+                idEnderecoCliente = enderecoExistente.Id;
 
             var ocorrencia = new Ocorrencia
             {
@@ -116,11 +161,17 @@ public class HomeController : Controller
             _context.OCORRENCIA_HISTORICO.Add(ocorrenciaHistorico);
             _context.SaveChanges();
 
-            return View("Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato.");
+            // return Json(new { success = true, message = "Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato." });
+            ModelState.AddModelError(string.Empty, "Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato.");
+            ViewData["ValidationClass"] = "text-success"; 
+            return View("Sucesso");
         }
         else
         {
-            return View("Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
+            // return Json(new { success = false, message = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco." });
+            ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
+            ViewData["ValidationClass"] = "text-danger"; 
+            return View("Sucesso");
         }
     }
 

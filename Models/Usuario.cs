@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ReparaTudo;
 
@@ -12,10 +13,14 @@ public class Usuario
 
     [MaxLength(45)]
     [Column("LOGIN")]
+    [NotNull]
+    [Required]
     public string Login { get; set; }
 
     [MaxLength(15)]
     [Column("SENHA")]
+    [NotNull]
+    [Required]
     public string Senha { get; set; }
 
     [MaxLength(100)]

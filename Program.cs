@@ -19,8 +19,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             options.LoginPath = "/Adm/Login"; // Página de login para redirecionamento
             options.AccessDeniedPath = "/Home/Index"; // Página de acesso negado
             options.SlidingExpiration = false;
-            options.ExpireTimeSpan = TimeSpan.FromSeconds(40);
-            // options.ExpireTimeSpan = TimeSpan.FromHours(1);
+            //options.ExpireTimeSpan = TimeSpan.FromSeconds(40);
+             options.ExpireTimeSpan = TimeSpan.FromHours(1);
 
             options.Events = new CookieAuthenticationEvents
             {

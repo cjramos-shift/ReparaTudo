@@ -78,4 +78,6 @@
         @* <button class="btn btn-orcamento" asp-controller="Home" asp-action="SolicitaOrcamento">Enviar</button> *@
         <button class="btn btn-orcamento" type="submit">Enviar</button>
     </form>
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 </div>

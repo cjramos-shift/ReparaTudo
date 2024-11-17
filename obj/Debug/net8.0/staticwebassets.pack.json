@@ -93,6 +93,10 @@
       "PackagePath": "staticwebassets/images/site/vidraceiro.jpg"
     },
     {
+      "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/ocorrencia.js",
+      "PackagePath": "staticwebassets/js/ocorrencia.js"
+    },
+    {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/site.js",
       "PackagePath": "staticwebassets/js/site.js"
     },

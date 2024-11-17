@@ -111,3 +111,6 @@
 /home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll
 /home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/obj/Debug/net8.0/scopedcss/Views/Shared/Adm/_LayoutAdm.cshtml.rz.scp.css
 /home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/BCrypt.Net-Next.dll
+/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/X.PagedList.dll
+/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/X.PagedList.Mvc.Core.dll
+/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/obj/Debug/net8.0/ReparaTudo.MvcApplicationPartsAssemblyInfo.cs

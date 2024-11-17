@@ -1,11 +1,15 @@
+using System.Globalization;
 using System.Security.Claims;
 using AspNetCoreGeneratedDocument;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ReparaTudo.Models;
+using X.PagedList;
+using X.PagedList.Extensions;
 
 namespace ReparaTudo.Controllers;
 
@@ -19,31 +23,50 @@ public class AdmController : Controller
     }
 
     [Authorize]
-    public IActionResult Default()
+    public IActionResult Default(int? page, int pageSize = 30)
     {
-        // var ocorrencias = _context.OCORRENCIA_HISTORICO
-        // .Include(o => o.OcorrenciaNavigation)
-        // .Include(o => o.HistoricoNavigation)
-        // .ToList();
+        int pageNumber = page ?? 1; // Página atual ou 1 como padrão
+
+        // var ocorrencias = (from oh in _context.OCORRENCIA_HISTORICO
+        //                    join o in _context.OCORRENCIA on oh.Ocorrencia equals o.Id
+        //                    join u in _context.USUARIO on o.IdResponsavel equals u.Id into responsavelOcorrencia
+        //                    from u in responsavelOcorrencia.DefaultIfEmpty()
+        //                    join s in _context.STATUS on o.IdStatus equals s.Id
+        //                    join h in _context.HISTORICO on oh.Historico equals h.Id
+        //                    join ec in _context.ENDERECO_CLIENTE on o.IdEnderecoCliente equals ec.Id
+        //                    join c in _context.CLIENTE on ec.IdCliente equals c.Id
+        //                    //where o.DataCriacao >= DateTime.Now.AddDays(-30)
+        //                    orderby o.DataCriacao descending
+        //                    select new OcorrenciaViewModel
+        //                    {
+        //                        IdOcorrencia = o.Id,
+        //                        IdHistorico = h.Id,
+        //                        Status = s.Descricao,
+        //                        Responsavel = u.Nome,
+        //                        Cliente = c.Nome,
+        //                        HistoricoDescricao = h.Descricao,
+        //                        DataCriacao = o.DataCriacao
+        //                    }).ToPagedList(pageNumber, pageSize);
 
         var ocorrencias = (from oh in _context.OCORRENCIA_HISTORICO
-                           join o in _context.OCORRENCIA on oh.Ocorrencia equals o.Id // Ou a coluna correspondente
+                           join o in _context.OCORRENCIA on oh.Ocorrencia equals o.Id
+                           join u in _context.USUARIO on o.IdResponsavel equals u.Id into responsavelOcorrencia
+                           from u in responsavelOcorrencia.DefaultIfEmpty()
                            join s in _context.STATUS on o.IdStatus equals s.Id
                            join h in _context.HISTORICO on oh.Historico equals h.Id
                            join ec in _context.ENDERECO_CLIENTE on o.IdEnderecoCliente equals ec.Id
                            join c in _context.CLIENTE on ec.IdCliente equals c.Id
-                           where o.DataCriacao >= DateTime.Now.AddDays(-30)
-                           orderby o.DataCriacao descending
+                           group new { o, h, s, u, c } by o.Id into g // Agrupar por ocorrência
                            select new OcorrenciaViewModel
                            {
-                               OcorrenciaId = o.Id,
-                               HistoricoId = h.Id,
-                               Status = s.Descricao,
-                               Responsavel = o.IdResponsavel,
-                               Cliente = c.Nome,
-                               HistoricoDescricao = h.Descricao,
-                           }).ToList();
-
+                               IdOcorrencia = g.Key, // O ID da ocorrência
+                               Status = g.First().s.Descricao, // Status da ocorrência
+                               Responsavel = g.First().u.Nome != null ? g.First().u.Nome : "Sem responsável", // Responsável
+                               Cliente = g.First().c.Nome, // Nome do cliente
+                               HistoricoDescricao = g.Min(x => x.h.Descricao), // Primeiro histórico baseado em alguma lógica (exemplo: o menor ID ou data)
+                               DataCriacao = g.First().o.DataCriacao // Data de criação da ocorrência
+                           }).OrderByDescending(x => x.DataCriacao). // Ordena por data de criação da ocorrência
+                           ToPagedList(pageNumber, pageSize); ; // Cria a paginação
 
         return View(ocorrencias);
     }
@@ -92,6 +115,85 @@ public class AdmController : Controller
         return View();
     }
 
+    [Authorize]
+    public async Task<IActionResult> Ocorrencia(int id)
+    {
+        var ocorrencia = await _context.BuscarOcorrenciasPorId(id);
+
+        if (ocorrencia != null)
+        {
+            var viewHistorico = _context.V_HISTORICO_OCORRENCIA.Where(x => x.Ocorrencia == id).OrderBy(y => y.DataOcorrencia).ToList();
+            var grupos = _context.GRUPO.Select(g => new SelectListItem { Value = g.Id.ToString(), Text = g.Descricao.ToString() }).ToList();
+            // var servicos = _context.SERVICO.Select(s => new SelectListItem { Value = s.Id.ToString(), Text = s.Descricao.ToString() }).ToList();
+            var servicos = _context.GRUPO_SERVICO
+                .Where(gs => gs.IdGrupo == ocorrencia.IdGrupo)
+                .Join(_context.SERVICO,
+                      gs => gs.IdServico,
+                      s => s.Id,
+                      (gs, s) => new SelectListItem
+                      {
+                          Value = s.Id.ToString(),
+                          Text = s.Descricao
+                      }).ToList();
+
+            var responsaveis = _context.USUARIO.Select(u => new SelectListItem { Value = u.Id.ToString(), Text = u.Nome.ToString() }).ToList();
+            var status = _context.STATUS.Select(s => new SelectListItem { Value = s.Id.ToString(), Text = s.Descricao.ToString() }).ToList();
+
+
+            ViewBag.Responsaveis = new SelectList(responsaveis, "Value", "Text");
+            ViewBag.Grupos = new SelectList(grupos, "Value", "Text");
+            ViewBag.Servicos = new SelectList(servicos, "Value", "Text");
+            ViewBag.Status = new SelectList(status, "Value", "Text");
+            ViewBag.ListaHistorico = viewHistorico;
+        }
+        else
+        {
+            var erro = new Log
+            {
+                Descricao = $"O Objeto 'ocorrencia' está vazio. ID da ocorrência: {id}",
+                Tipo = 2,
+                Url = "Ocorrencia\\ID"
+            };
+
+            _context.SalvaLog(erro);
+        }
+
+
+        return View(ocorrencia);
+    }
+
+    [Authorize]
+    public JsonResult GetServicosPorGrupo(int idGrupo)
+    {
+        var servicos = _context.GRUPO_SERVICO
+            .Where(gs => gs.IdGrupo == idGrupo)
+            .Join(_context.SERVICO,
+                  gs => gs.IdServico,
+                  s => s.Id,
+                  (gs, s) => new SelectListItem
+                  {
+                      Value = s.Id.ToString(),
+                      Text = s.Descricao
+                  })
+            .ToList();
+
+        return Json(servicos);
+    }
+
+
+    [HttpPost]
+    [Authorize]
+    public IActionResult SalvaOcorrencia(OcorrenciaViewModel ocorrencia)
+    {
+        if (true)
+        {
+            return Json(new { success = true, message = "Ocorrência salva com sucesso!" });
+        }
+        else
+        {
+            return Json(new { success = false, message = "Erro ao salvar a ocorrência." });
+        }
+    }
 
     [HttpPost]
     public async Task<IActionResult> Login(LoginViewModel model)
@@ -118,7 +220,7 @@ public class AdmController : Controller
 
             if (usuarioPerfil == null)
             {
-                ModelState.AddModelError(string.Empty, "Usuário contém erros no seu cadastro!");
+                ModelState.AddModelError(string.Empty, "Usuário contém erros no cadastro!");
                 return View(model);
             }
 

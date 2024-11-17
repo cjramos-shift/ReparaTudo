@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "Tqm6i3c/oZtAG4YwjLVh1nVEJEPZa0512dMZOpNu06U=",
+  "Hash": "bvKcjbDrFE1JMnNIJtaT8gtMvoO9uPn0OvkLrkqt/88=",
   "Source": "ReparaTudo",
   "BasePath": "_content/ReparaTudo",
   "Mode": "Default",
@@ -471,6 +471,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/images/site/vidraceiro.jpg"
+    },
+    {
+      "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/ocorrencia.js",
+      "SourceId": "ReparaTudo",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/",
+      "BasePath": "_content/ReparaTudo",
+      "RelativePath": "js/ocorrencia.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/js/ocorrencia.js"
     },
     {
       "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/site.js",

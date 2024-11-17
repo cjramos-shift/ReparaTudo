@@ -1,31 +1,45 @@
+@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+
 @{
     Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+    ViewBag.Title = "Ordem de serviço";
 }
 
-@model IEnumerable<OcorrenciaViewModel>
+@model IPagedList<OcorrenciaViewModel>
 
 <h2>Lista de Ocorrências</h2>
 
 <table class="table table-striped">
     <thead>
         <tr>
-            <th>Numero da Ocorrência</th>
+            <th>Número</th>
+            <th>Cliente</th>
             <th>Status</th>
             <th>Responsável</th>
-            <th>Cliente</th>
-            <th>Descrição do Histórico</th>
+            <th>Descrição da ocorrência</th>
+            <th>Data de abertura</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var item in Model)
         {
             <tr>
-                <td>@item.OcorrenciaId</td>
+                <td>
+                    <a id="ocorrencia_@item.IdOcorrencia" class="btn btn-orcamento" asp-controller="Adm"
+                        asp-action="Ocorrencia" asp-route-id="@item.IdOcorrencia">@item.IdOcorrencia</a>
+                </td>
+                <td>@item.Cliente</td>
                 <td>@item.Status</td>
                 <td>@item.Responsavel</td>
-                <td>@item.Cliente</td>
                 <td>@item.HistoricoDescricao</td>
+                <td>@item.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
             </tr>
         }
     </tbody>
 </table>
+
+<!-- Controles de Paginação -->
+<div class="pagination-container">
+    @Html.PagedListPager(Model, page => Url.Action("Default", new { page }))
+</div>

@@ -1,0 +1,159 @@
+@{
+    ViewBag.Title = "Ocorrência #" + @Model.IdOcorrencia;
+    Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+}
+
+@model OcorrenciaViewModel
+
+@using (Html.BeginForm("SalvaOcorrencia", "Adm", FormMethod.Post, new { id = "ocorrenciaForm" }))
+{
+    <h2>Ocorrência #@Model.IdOcorrencia</h2>
+
+    @Html.HiddenFor(model => model.IdOcorrencia)
+
+    <div class="row">
+        <div class="col-md-6">
+            <label for="IdStatus">Status</label>
+            @Html.DropDownListFor(model => model.IdStatus, ViewBag.Status as SelectList, "Selecione", new
+                {
+                    @class = "form-select"
+                })
+        </div>
+
+        <div class="col-md-6">
+            <label for="DataCriacao">Data de Abertura</label>
+            @Html.TextBox("DataCriacao", Model.DataCriacao.ToString("yyyy-MM-ddTHH:mm"), new
+                {
+                    @class = "form-control",
+                    @type = "datetime-local",
+                    @readonly = "readonly"
+                })            
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <label for="idResponsavel">Responsável</label>
+            @Html.DropDownListFor(model => model.IdResponsavel, ViewBag.Responsaveis as SelectList, "Selecione", new
+                {
+                    @class = "form-select"
+                })
+        </div>
+        <div class="col-md-4">
+            <label for="dropGrupo">Grupo</label>
+            @Html.DropDownListFor(model => model.IdGrupo, ViewBag.Grupos as SelectList, "Selecione", new
+                {
+                    @class = "form-select",
+                    @id = "dropGrupo"
+                })            
+        </div>
+        <div class="col-md-4">
+            <label for="dropServico">Serviço</label>
+            @Html.DropDownListFor(model => model.IdServico, ViewBag.Servicos as SelectList, "Selecione", new
+                {
+                    @class = "form-select",
+                    @id = "dropServico"
+                })
+        </div>
+    </div>
+
+    <div class="row row-cols-3">
+        <div class="col">
+            <label for="Cliente">Cliente</label>
+            @Html.TextBoxFor(model => model.Cliente, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="CPF">CPF</label>
+            @Html.TextBoxFor(model => model.CPF, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="Telefone">Telefone</label>
+            @Html.TextBoxFor(model => model.Telefone, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="Celular">Celular</label>
+            @Html.TextBoxFor(model => model.Celular, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="Email">Email</label>
+            @Html.TextBoxFor(model => model.Email, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="CEP">CEP</label>
+            @Html.TextBoxFor(model => model.CEP, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="Logradouro">Logradouro</label>
+            @Html.TextBoxFor(model => model.Logradouro, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="Bairro">Bairro</label>
+            @Html.TextBoxFor(model => model.Bairro, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+       <div class="col">
+            <label for="Numerop">Número</label>
+            @Html.TextBoxFor(model => model.Numero, new { @class = "form-control", @readonly = "readonly" })
+        </div>              
+        <div class="col">
+            <label for="Cidade">Cidade</label>
+            @Html.TextBoxFor(model => model.Cidade, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+        <div class="col">
+            <label for="Estado">Estado</label>
+            @Html.TextBoxFor(model => model.Estado, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+ 
+        <div class="col">
+            <label for="Complemento">Complemento</label>
+            @Html.TextBoxFor(model => model.Complemento, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <label><b>Histórico:</b></label>
+
+        @if (ViewBag.ListaHistorico != null)
+        {
+            foreach (var item in ViewBag.ListaHistorico)
+            {
+                <p>
+                    <label>Data de alteração: </label> <b>@item.DataOcorrencia.ToString("dd/MM/yyyy HH:mm")</b>
+                    <br>
+                    <b><label>Grupo: </label></b>
+                    @(item.Grupo == null ? "Sem alteração" : item.Grupo)
+                    <br>
+                    <b><label>Serviço: </label></b>
+                    @(item.Servico == null ? "Sem alteração" : item.Servico)
+                    <br>
+                    <b><label>Comentário: </label></b>
+                    @(item.Comentario == null ? "Sem alteração" : item.Comentario)
+                    <br>
+                </p>
+            }
+        }
+        else
+        {
+            <p>Sem histórico.</p>
+        }
+
+
+        @* <div class="input-group">
+            <span class="input-group-text">Comentário</span>
+            <textarea class="form-control" id="txtComentario" rows="5" aria-label="Comentário"></textarea>
+        </div> *@
+
+        <div class="input-group">
+            <span class="input-group-text">Comentário</span>
+            @Html.TextAreaFor(model => model.HistoricoDescricao, new { @class = "form-control", @id = "txtComentario", @rows = "5", @aria_label = "Comentário" })
+        </div>
+    </div>
+
+    <div class="my-4 row">
+        <div class="col align-self-end">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+    </div>
+}
+
+<script src="~/js/ocorrencia.js" asp-append-version="true"></script>

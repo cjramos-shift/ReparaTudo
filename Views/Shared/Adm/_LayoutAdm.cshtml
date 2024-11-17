@@ -5,16 +5,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Repara Tudo</title>
-    <link rel="stylesheet" href="../lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/ReparaTudo.styles.css" asp-append-version="true" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content("~/ReparaTudo.styles.css")" asp-append-version="true" />
 </head>
 
 <body>
     <header>
         <div class="navbar">
             <div class="logo">
-                <img src="../images/icon/Logo.png" alt="Repara Tudo - Serviços e Reparos" />
+                <img src="@Url.Content("~/images/icon/Logo.png")" alt="Repara Tudo - Serviços e Reparos" />
             </div>
             <nav class="menu">
                 <ul>
@@ -24,7 +26,7 @@
                     @if (User.FindFirst("Profile")?.Value == "Adm")
                     {
                         <li>
-                            <a asp-area="" asp-controller="Adm" asp-action="Parametro">Parâmetro</a>
+                            <a asp-area="" asp-controller="Adm" asp-action="Parametro">Parâmetros</a>
                         </li>
                         <li>
                             <a asp-area="" asp-controller="Adm" asp-action="Cliente">Cliente</a>
@@ -35,8 +37,10 @@
                     }
                 </ul>
             </nav>
+            @* <div class="user-info">
+                <img src="@Url.Content("~/images/icon/user.png")" alt="Usuário" class="user-icon" />
+            </div> *@
             <div>
-                <img src="../images/icon/user.png" alt="Usuário" class="user-icon" />
                 <p>Bem-vindo, @User.FindFirst("FullName")?.Value</p>
                 <p>Perfil: @User.FindFirst("Profile")?.Value</p>
             </div>
