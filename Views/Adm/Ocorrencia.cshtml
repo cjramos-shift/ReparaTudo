@@ -137,6 +137,29 @@
         {
             <p>Sem histórico.</p>
         }
+        <h3>Anexos</h3>
+        <ul>
+            @foreach (var anexo in ViewBag.Anexos)
+            {
+                <li>
+                    <a href="@Url.Action("DownloadAnexo", "Adm", new { anexoId = anexo.Id })">
+                        @anexo.NomeArquivo
+                    </a>
+                </li>
+                <li>
+                    @anexo.DataCriacao
+                </li>
+            }
+        </ul>
+
+        <form asp-action="UploadAnexos" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="ocorrenciaId" value="@Model.IdOcorrencia" />
+            <div class="mb-3">
+                <label for="arquivos" class="form-label">Selecione os arquivos</label>
+                <input type="file" name="arquivos" multiple class="form-control" id="arquivos" />
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
 
         <div class="input-group">
             <span class="input-group-text">Comentário</span>

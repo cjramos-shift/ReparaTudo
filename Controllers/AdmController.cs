@@ -1,8 +1,10 @@
 using System.Globalization;
+using System.Linq;
 using System.Security.Claims;
 using AspNetCoreGeneratedDocument;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OAuth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -118,7 +120,21 @@ public class AdmController : Controller
             var responsaveis = _context.USUARIO.Select(u => new SelectListItem { Value = u.Id.ToString(), Text = u.Nome.ToString() }).ToList();
             var status = _context.STATUS.Select(s => new SelectListItem { Value = s.Id.ToString(), Text = s.Descricao.ToString() }).ToList();
 
+            var anexos = _context.OCORRENCIA_HISTORICO
+                .Where(oh => oh.Ocorrencia == id && oh.Anexo != null) // Filtra pelo ID da ocorrência e verifica se há anexos
+                .Join(_context.ANEXO,
+                      oh => oh.Anexo,  // Chave externa na tabela OCORRENCIA_HISTORICO
+                      a => a.Id,       // Chave primária na tabela ANEXO
+                      (oh, a) => new   // Resultado da junção
+                      {
+                          NomeArquivo = a.Nome,
+                          Id = a.Id,
+                          Diretorio = a.Diretorio,
+                          Extensao = a.Extensao,
+                          DataCriacao = a.DataCriacao
+                      }).ToList();
 
+            ViewBag.Anexos = anexos;
             ViewBag.Responsaveis = new SelectList(responsaveis, "Value", "Text");
             ViewBag.Grupos = new SelectList(grupos, "Value", "Text");
             ViewBag.Servicos = new SelectList(servicos, "Value", "Text");
@@ -136,7 +152,6 @@ public class AdmController : Controller
 
             _context.SalvaLog(erro);
         }
-
 
         return View(ocorrencia);
     }
@@ -159,8 +174,7 @@ public class AdmController : Controller
         return Json(servicos);
     }
 
-    [Authorize]
-    [HttpPost]
+    [Authorize, HttpPost]
     public IActionResult SalvaOcorrencia(OcorrenciaViewModel ocorrencia)
     {
         if (true)
@@ -171,6 +185,91 @@ public class AdmController : Controller
         {
             return Json(new { success = false, message = "Erro ao salvar a ocorrência." });
         }
+    }
+
+    [Authorize, HttpGet]
+    public async Task<IActionResult> DownloadAnexo(int anexoId, [FromServices] FtpService ftpService)
+    {
+        var anexo = await _context.ANEXO.FindAsync(anexoId);
+        if (anexo == null)
+            return NotFound("Anexo não encontrado.");
+
+        var localPath = Path.Combine(Path.GetTempPath(), anexo.Nome);
+
+        try
+        {
+            // Faz o download do arquivo do FTP
+            await ftpService.DownloadFileAsync(anexo.Diretorio, localPath);
+
+            // Retorna o arquivo para o cliente
+            var fileBytes = await System.IO.File.ReadAllBytesAsync(localPath);
+            return File(fileBytes, "application/octet-stream", anexo.Nome);
+        }
+        finally
+        {
+            // Remove o arquivo temporário
+            if (System.IO.File.Exists(localPath))
+                System.IO.File.Delete(localPath);
+        }
+    }
+
+    [Authorize, HttpPost]
+    public async Task<IActionResult> UploadAnexos(int ocorrenciaId, List<IFormFile> arquivos, [FromServices] FtpService ftpService)
+    {
+        if (arquivos == null || !arquivos.Any())
+            return BadRequest("Nenhum arquivo enviado.");
+
+        var anexosIds = new List<int>(); // Lista para armazenar os IDs dos anexos salvos
+
+        foreach (var arquivo in arquivos)
+        {
+            if (arquivo.Length == 0)
+                continue;
+
+            var fileName = $"{Guid.NewGuid()}_{arquivo.FileName}";
+            var localPath = Path.Combine(Path.GetTempPath(), fileName);
+
+            try
+            {
+                // Salva temporariamente o arquivo no servidor
+                using (var stream = new FileStream(localPath, FileMode.Create))
+                {
+                    await arquivo.CopyToAsync(stream);
+                }
+
+                // Faz upload para o FTP
+                await ftpService.UploadFileAsync(localPath, fileName);
+
+                // Salva no banco de dados
+                var anexo = new Anexo
+                {
+                    Nome = arquivo.FileName,
+                    Diretorio = fileName
+                };
+                _context.ANEXO.Add(anexo);
+                await _context.SaveChangesAsync();
+
+                anexosIds.Add(anexo.Id); // Adiciona o ID à lista
+
+                // Salva o histórico com a referência ao anexo
+                var historico = new OcorrenciaHistorico
+                {
+                    Ocorrencia = ocorrenciaId,
+                    Anexo = anexo.Id
+                };
+                _context.OCORRENCIA_HISTORICO.Add(historico);
+            }
+            finally
+            {
+                // Remove o arquivo temporário
+                if (System.IO.File.Exists(localPath))
+                    System.IO.File.Delete(localPath);
+            }
+        }
+
+        await _context.SaveChangesAsync();
+
+        return Ok(new { Message = "Arquivos enviados com sucesso.", AnexosIds = anexosIds });
     }
 
     [HttpPost]
