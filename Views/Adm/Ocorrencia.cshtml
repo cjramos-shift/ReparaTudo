@@ -5,7 +5,7 @@
 
 @model OcorrenciaViewModel
 
-@using (Html.BeginForm("SalvaOcorrencia", "Adm", FormMethod.Post, new { id = "ocorrenciaForm" }))
+@using (Html.BeginForm("SalvaOcorrencia", "Adm", FormMethod.Post, new { id = "ocorrenciaForm", @class = "container mt-4" }))
 {
     <h2>Ocorrência #@Model.IdOcorrencia</h2>
 
@@ -19,6 +19,8 @@
                     @class = "form-select"
                 })
         </div>
+    using System.Runtime.InteropServices;
+        @Html.ValidationMessageFor(model => model.IdStatus, null, new { @class = "text-danger" })
 
         <div class="col-md-6">
             <label for="DataCriacao">Data de Abertura</label>
@@ -40,14 +42,18 @@
                     @class = "form-select"
                 })
         </div>
+        
         <div class="col-md-4">
             <label for="dropGrupo">Grupo</label>
-            @Html.DropDownListFor(model => model.IdGrupo, ViewBag.Grupos as SelectList, "Selecione", new
+            @Html.DropDownListFor(model => model.IdGrupo, ViewBag.Grupos as SelectList, new
                 {
                     @class = "form-select",
                     @id = "dropGrupo"
                 })            
         </div>
+        
+        @Html.ValidationMessageFor(model => model.IdGrupo, null, new { @class = "text-danger" })
+
         <div class="col-md-4">
             <label for="dropServico">Serviço</label>
             @Html.DropDownListFor(model => model.IdServico, ViewBag.Servicos as SelectList, "Selecione", new
@@ -56,6 +62,8 @@
                     @id = "dropServico"
                 })
         </div>
+
+        @Html.ValidationMessageFor(model => model.IdServico, null, new { @class = "text-danger" })
     </div>
 
     <div class="row row-cols-3">
@@ -111,33 +119,48 @@
     </div>
     
     <div class="mt-4">
-        <label><b>Histórico:</b></label>
+        @* <label><b>Histórico:</b></label> *@
+        
+        <div class="accordion" id="accordionExample">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                  Histórico
+                </button>
+              </h2>
+              <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                  @if (ViewBag.ListaHistorico != null)
+                    {
+                        foreach (var item in ViewBag.ListaHistorico)
+                        {
+                            <p>
+                                <label>Data de alteração: </label> <b>@item.DataOcorrencia.ToString("dd/MM/yyyy HH:mm")</b>
+                                <br>
+                                <b><label>Grupo: </label></b>
+                                @(item.Grupo == null ? "Sem alteração" : item.Grupo)
+                                <br>
+                                <b><label>Serviço: </label></b>
+                                @(item.Servico == null ? "Sem alteração" : item.Servico)
+                                <br>
+                                <b><label>Comentário: </label></b>
+                                @(item.Comentario == null ? "Sem alteração" : item.Comentario)
+                                <br>
+                            </p>
+                            <hr>
+                        }
+                    }
+                    else
+                    {
+                        <p>Sem histórico.</p>
+                    }
+                </div>
+              </div>
+            </div>
+        </div>
 
-        @if (ViewBag.ListaHistorico != null)
-        {
-            foreach (var item in ViewBag.ListaHistorico)
-            {
-                <p>
-                    <label>Data de alteração: </label> <b>@item.DataOcorrencia.ToString("dd/MM/yyyy HH:mm")</b>
-                    <br>
-                    <b><label>Grupo: </label></b>
-                    @(item.Grupo == null ? "Sem alteração" : item.Grupo)
-                    <br>
-                    <b><label>Serviço: </label></b>
-                    @(item.Servico == null ? "Sem alteração" : item.Servico)
-                    <br>
-                    <b><label>Comentário: </label></b>
-                    @(item.Comentario == null ? "Sem alteração" : item.Comentario)
-                    <br>
-                </p>
-                <hr>
-            }
-        }
-        else
-        {
-            <p>Sem histórico.</p>
-        }
-        <h3>Anexos</h3>
+
+        <label><b>Anexos:</b></label>
         <ul>
             @foreach (var anexo in ViewBag.Anexos)
             {
@@ -152,14 +175,20 @@
             }
         </ul>
 
-        <form asp-action="UploadAnexos" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="ocorrenciaId" value="@Model.IdOcorrencia" />
-            <div class="mb-3">
-                <label for="arquivos" class="form-label">Selecione os arquivos</label>
-                <input type="file" name="arquivos" multiple class="form-control" id="arquivos" />
+        @* <form asp-action="UploadAnexos" method="post" enctype="multipart/form-data"> *@
+        <div class="row">
+            <div class="col-md-8">
+                <input type="hidden" name="ocorrenciaId" value="@Model.IdOcorrencia" />
+                <div class="mb-3">
+                    <label for="arquivos" class="form-label">Selecione os arquivos</label>
+                    <input type="file" name="arquivos" multiple class="form-control" id="arquivos" />
+                </div>
             </div>
-            <button type="submit" class="btn btn-primary">Enviar</button>
-        </form>
+            <div class="col-md-4">
+                <a href="@Url.Action("SalvaAnexo", "Adm")" class="btn btn-primary">Salvar anexo</a>
+            </div>
+        </div>
+        @* </form> *@
 
         <div class="input-group">
             <span class="input-group-text">Comentário</span>
@@ -169,7 +198,7 @@
 
     <div class="my-4 row">
         <div class="col align-self-end">
-            <button type="submit" class="btn btn-primary">Salvar</button>
+            <button type="submit" class="btn btn-primary">Salvar informações</button>
         </div>
     </div>
 }

@@ -1,3 +1,94 @@
 @{
     Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+    ViewBag.Title = @Model.Nome.ToString();
 }
+@model ReparaTudo.V_EnderecoCliente
+
+<div class="container mt-4">
+    <h2>Detalhes do Cliente</h2>
+    <form asp-controller="Adm" asp-action="AtualizaCliente" method="post" class="container mt-4">
+        <h4>Dados Pessoais</h4>
+        @Html.HiddenFor(m => m.ClienteId)
+        @Html.HiddenFor(m => m.EnderecoId)
+        <div class="row">
+            <div class="col-md-6">
+                <label for="Nome">Nome</label>
+                @Html.TextBoxFor(model => model.Nome, new { @class = "form-control" })
+            </div>
+            <div class="col-md-6">
+                <label for="Cpf">CPF</label>
+                @Html.TextBoxFor(model => model.Cpf, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <label for="Telefone">Telefone</label>
+                @Html.TextBoxFor(model => model.Telefone, new { @class = "form-control" })
+            </div>
+            <div class="col-md-6">
+                <label for="Celular">Celular</label>
+                @Html.TextBoxFor(model => model.Celular, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <label for="Email">Email</label>
+                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+            </div>
+            <div class="col-md-6">
+                <label for="StatusAtivo">Status</label>
+                @Html.DropDownListFor(model => model.Ativo, ViewBag.StatusAtivo as List<SelectListItem>, new
+                    {
+                        @class =
+                         "form-select"
+                    })
+            </div>
+        </div>
+
+        <h4 class="mt-4">Endereço</h4>
+        <div class="row">
+            <div class="col-md-4">
+                <label for="Cep">CEP</label>
+                @Html.TextBoxFor(model => model.Cep, new { @class = "form-control" })
+            </div>
+            <div class="col-md-4">
+                <label for="Logradouro">Logradouro</label>
+                @Html.TextBoxFor(model => model.Logradouro, new { @class = "form-control" })
+            </div>
+            <div class="col-md-4">
+                <label for="Numero">Número</label>
+                @Html.TextBoxFor(model => model.Numero, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <label for="Bairro">Bairro</label>
+                @Html.TextBoxFor(model => model.Bairro, new { @class = "form-control" })
+            </div>
+            <div class="col-md-6">
+                <label for="Cidade">Cidade</label>
+                @Html.TextBoxFor(model => model.Cidade, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-6">
+                <label for="Estado">Estado</label>
+                @Html.TextBoxFor(model => model.Estado, new { @class = "form-control" })
+            </div>
+            <div class="col-md-6">
+                <label for="Complemento">Complemento</label>
+                @Html.TextBoxFor(model => model.Complemento, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-success">Salvar Alterações</button>
+            </div>
+        </div>
+    </form>
+</div>

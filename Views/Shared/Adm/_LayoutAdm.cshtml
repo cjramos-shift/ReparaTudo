@@ -8,6 +8,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap-reboot.min.css")" />
     <link rel="stylesheet" href="@Url.Content("~/css/site.css")" asp-append-version="true" />
     <link rel="stylesheet" href="@Url.Content("~/ReparaTudo.styles.css")" asp-append-version="true" />
 </head>
@@ -26,13 +27,13 @@
                     @if (User.FindFirst("Profile")?.Value == "Adm")
                     {
                         <li>
-                            <a asp-area="" asp-controller="Adm" asp-action="Parametro">Parâmetros</a>
+                            <a asp-area="" asp-controller="Adm" asp-action="ListaParametros">Parâmetros</a>
                         </li>
                         <li>
-                            <a asp-area="" asp-controller="Adm" asp-action="Cliente">Cliente</a>
+                            <a asp-area="" asp-controller="Adm" asp-action="ListaClientes">Cliente</a>
                         </li>
                         <li>
-                            <a asp-area="" asp-controller="Adm" asp-action="Usuario">Usuário</a>
+                            <a asp-area="" asp-controller="Adm" asp-action="ListaUsuarios">Usuário</a>
                         </li>
                     }
                 </ul>
@@ -55,6 +56,9 @@
         <p>&copy; 2024 - Repara Tudo</p>
     </footer>
 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.mask.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     @RenderSection("Scripts", required: false)
 </body>
 

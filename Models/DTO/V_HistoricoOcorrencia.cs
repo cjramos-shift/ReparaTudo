@@ -9,7 +9,7 @@ public class V_HistoricoOcorrencia
     public int Ocorrencia { get; set; }
     public string Grupo { get; set; }
     public string Servico { get; set; }
-    public string Comentario { get; set; }
+    public string? Comentario { get; set; }
 
     [Column("DATA_OCORRENCIA")]
     [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:dd/MM/yyyy HH:mm}")]

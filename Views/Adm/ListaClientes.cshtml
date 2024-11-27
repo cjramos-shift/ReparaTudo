@@ -1,0 +1,50 @@
+@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+
+@{
+    Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+    ViewBag.Title = "Lista de clientes";
+}
+
+@model IPagedList<dynamic>
+
+<div class="container-fluid mt-4">
+    <h2>Lista de Clientes</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>Celular</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Data Criação</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cliente in Model)
+            {
+                <tr>
+                    <td>
+                        <a id="cliente_@cliente.ClienteId" class="btn btn-orcamento" asp-controller="Adm"
+                            asp-action="Cliente" asp-route-id="@cliente.ClienteId">Editar</a>
+                    </td>
+                    <td>@cliente.Nome</td>
+                    <td>@cliente.Cpf</td>
+                    <td>@cliente.Telefone</td>
+                    <td>@cliente.Celular</td>
+                    <td>@cliente.Email</td>
+                    <td>@(cliente.Ativo ? "Ativo" : "Inativo")</td>
+                    <td>@cliente.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Controles de Paginação -->
+<div class="pagination-container">
+    @Html.PagedListPager(Model, page => Url.Action("ListaClientes", new { page }))
+</div>

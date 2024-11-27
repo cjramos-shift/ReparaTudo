@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Security.Claims;
 using AspNetCoreGeneratedDocument;
 using Microsoft.AspNetCore.Authentication;
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.Authentication.OAuth;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Routing.Tree;
 using Microsoft.EntityFrameworkCore;
 using ReparaTudo.Models;
 using X.PagedList;
@@ -46,8 +48,8 @@ public class AdmController : Controller
                                Cliente = g.First().c.Nome, // Nome do cliente
                                HistoricoDescricao = g.Min(x => x.h.Descricao), // Primeiro histórico baseado em alguma lógica (exemplo: o menor ID ou data)
                                DataCriacao = g.First().o.DataCriacao // Data de criação da ocorrência
-                           }).OrderByDescending(x => x.DataCriacao). // Ordena por data de criação da ocorrência
-                           ToPagedList(pageNumber, pageSize); ; // Cria a paginação
+                           }).OrderByDescending(x => x.DataCriacao) // Ordena por data de criação da ocorrência
+                           .ToPagedList(pageNumber, pageSize); // Cria a paginação
 
         return View(ocorrencias);
     }
@@ -65,8 +67,105 @@ public class AdmController : Controller
         return View();
     }
 
+    [Authorize, HttpGet]
+    public async Task<IActionResult> Cliente(int id)
+    {
+        var userProfile = User.FindFirst("Profile")?.Value;
+
+        if (userProfile != "Adm")
+        {
+            return Unauthorized(); // Bloqueia usuários que não são Admin
+        }
+
+        var clienteEndereco = await _context.V_ENDERECO_CLIENTE.AsNoTracking().SingleOrDefaultAsync(x => x.ClienteId == id);
+
+        if (clienteEndereco == null)
+        {
+            return NotFound("Cliente não encontrado.");
+        }
+
+        // Popula o dropdown com "Ativo" e "Inativo"
+        ViewBag.StatusAtivo = new List<SelectListItem>
+        {
+            new SelectListItem { Text = "Ativo", Value = "true" },
+            new SelectListItem { Text = "Inativo", Value = "false" }
+        };
+
+        return View(clienteEndereco);
+    }
+
+    [Authorize, HttpPost]
+    public async Task<IActionResult> AtualizaCliente(V_EnderecoCliente model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model); // Retorna a mesma View se os dados forem inválidos
+        }
+
+        // Atualiza o cliente
+        var cliente = await _context.CLIENTE.FindAsync(model.ClienteId);
+        if (cliente != null)
+        {
+            cliente.Nome = model.Nome;
+            cliente.CPF = model.Cpf;
+            cliente.Email = model.Email;
+            cliente.Telefone = model.Telefone;
+            cliente.Celular = model.Celular;
+            cliente.Ativo = model.Ativo;
+        }
+
+        // Atualiza o endereço
+        var endereco = await _context.ENDERECO.FindAsync(model.EnderecoId);
+        if (endereco != null)
+        {
+            endereco.CEP = model.Cep;
+            endereco.Logradouro = model.Logradouro;
+            endereco.Bairro = model.Bairro;
+            endereco.Cidade = model.Cidade;
+            endereco.Estado = model.Estado;
+            endereco.Numero = model.Numero;
+            endereco.Complemento = model.Complemento;
+            endereco.Ativo = true;
+        }
+
+        // Salva as alterações no banco
+        await _context.SaveChangesAsync();
+
+        // Redireciona para uma página ou exibe uma mensagem de sucesso
+        return RedirectToAction("Cliente", new { id = model.ClienteId });
+    }
+
     [Authorize]
-    public IActionResult Cliente()
+    public IActionResult ListaClientes(int? page, int pageSize = 30)
+    {
+        var userProfile = User.FindFirst("Profile")?.Value;
+
+        if (userProfile != "Adm")
+        {
+            return Unauthorized(); // Bloqueia usuários que não são Admin
+        }
+
+        int pageNumber = page ?? 1; // Página atual ou 1 como padrão
+
+        var clientes = _context.V_CLIENTES.OrderBy(x => x.Nome).ToPagedList(pageNumber, pageSize); // Cria a paginação;
+        return View(clientes);
+    }
+
+    [Authorize]
+    public IActionResult ListaParametros()
+    {
+        var userProfile = User.FindFirst("Profile")?.Value;
+
+        if (userProfile != "Adm")
+        {
+            return Unauthorized(); // Bloqueia usuários que não são Admin
+        }
+
+        return View();
+    }
+
+    [Authorize]
+    public IActionResult ListaUsuarios()
     {
         var userProfile = User.FindFirst("Profile")?.Value;
 
@@ -103,9 +202,15 @@ public class AdmController : Controller
 
         if (ocorrencia != null)
         {
-            var viewHistorico = _context.V_HISTORICO_OCORRENCIA.Where(x => x.Ocorrencia == id).OrderBy(y => y.DataOcorrencia).ToList();
-            var grupos = _context.GRUPO.Select(g => new SelectListItem { Value = g.Id.ToString(), Text = g.Descricao.ToString() }).ToList();
-            // var servicos = _context.SERVICO.Select(s => new SelectListItem { Value = s.Id.ToString(), Text = s.Descricao.ToString() }).ToList();
+            var viewHistorico = _context.V_HISTORICO_OCORRENCIA.AsNoTracking().Where(x => x.Ocorrencia == id).OrderBy(y => y.DataOcorrencia).ToList();
+
+            var grupos = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "0", Text = "Selecione" }
+            };
+
+            grupos.AddRange(_context.GRUPO.Select(g => new SelectListItem { Value = g.Id.ToString(), Text = g.Descricao.ToString() }).ToList());
+
             var servicos = _context.GRUPO_SERVICO
                 .Where(gs => gs.IdGrupo == ocorrencia.IdGrupo)
                 .Join(_context.SERVICO,
@@ -123,7 +228,7 @@ public class AdmController : Controller
             var anexos = _context.OCORRENCIA_HISTORICO
                 .Where(oh => oh.Ocorrencia == id && oh.Anexo != null) // Filtra pelo ID da ocorrência e verifica se há anexos
                 .Join(_context.ANEXO,
-                      oh => oh.Anexo,  // Chave externa na tabela OCORRENCIA_HISTORICO
+                      oh => oh.Anexo,  // Chave estrangeira na tabela OCORRENCIA_HISTORICO
                       a => a.Id,       // Chave primária na tabela ANEXO
                       (oh, a) => new   // Resultado da junção
                       {
@@ -177,13 +282,67 @@ public class AdmController : Controller
     [Authorize, HttpPost]
     public IActionResult SalvaOcorrencia(OcorrenciaViewModel ocorrencia)
     {
-        if (true)
+        if (ModelState.IsValid)
         {
-            return Json(new { success = true, message = "Ocorrência salva com sucesso!" });
+            try
+            {
+                int idGrupoServico = _context.GRUPO_SERVICO.Where(gs => gs.IdGrupo == ocorrencia.IdGrupo && gs.IdServico == ocorrencia.IdServico).Select(gs => gs.Id).FirstOrDefault();
+                var ocorrenciaAtualizada = _context.OCORRENCIA.FirstOrDefault(o => o.Id == ocorrencia.IdOcorrencia);
+
+                var historico = new Historico
+                {
+                    Grupo = ocorrencia.IdGrupo,
+                    Servico = ocorrencia.IdServico,
+                    Descricao = ocorrencia.HistoricoDescricao
+                };
+
+                _context.HISTORICO.Add(historico);
+                _context.SaveChanges();
+
+                int idHistorico = historico.Id;
+
+                var ocorrenciaHistorico = new OcorrenciaHistorico
+                {
+                    Historico = idHistorico,
+                    Ocorrencia = ocorrencia.IdOcorrencia
+                    // Anexo
+                };
+
+                _context.OCORRENCIA_HISTORICO.Add(ocorrenciaHistorico);
+                _context.SaveChanges();
+
+                if (ocorrenciaAtualizada != null)
+                {
+
+                    ocorrenciaAtualizada.IdGrupoServico = idGrupoServico;
+                    ocorrenciaAtualizada.IdStatus = ocorrencia.IdStatus;
+                    ocorrenciaAtualizada.IdResponsavel = ocorrencia.IdResponsavel;
+
+                    _context.SaveChanges();
+                }
+
+                return Json(new { success = true, message = "Ocorrência salva com sucesso!" });
+            }
+            catch (Exception ex)
+            {
+                var erro = new Log
+                {
+                    Codigo = "500",
+                    Descricao = ex.InnerException.Message,
+                    Tipo = 2,
+                    Url = "SalvaOcorrencia\\OcorrenciaViewModel"
+                };
+
+                _context.SalvaLog(erro);
+
+                return Json(new { success = false, message = "O sistema não conseguiu atualizar as informações." });
+            }
         }
         else
         {
-            return Json(new { success = false, message = "Erro ao salvar a ocorrência." });
+
+            ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
+            return Json(new { success = false, message = "Campos preenchidos de forma incorreta." });
         }
     }
 
