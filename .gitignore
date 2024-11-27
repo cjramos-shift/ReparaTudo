@@ -104,3 +104,6 @@ bin/Debug/net8.0/ReparaTudo.pdb
 bin/Debug/net8.0/ReparaTudo.runtimeconfig.json
 bin/Debug/net8.0/ReparaTudo.staticwebassets.runtime.json
 bin/Debug/net8.0/ReparaTudo
+obj/Debug/net8.0/ReparaTudo.dll
+bin/Debug/net8.0/ReparaTudo.dll
+bin/Debug/net8.0/ReparaTudo.pdb
