@@ -29,6 +29,8 @@ namespace ReparaTudo
 
         // Views
         public DbSet<V_HistoricoOcorrencia> V_HISTORICO_OCORRENCIA { get; set; }
+        public DbSet<V_EnderecoCliente> V_ENDERECO_CLIENTE { get; set; }
+        public DbSet<V_Clientes> V_CLIENTES { get; set;}
 
         // Procedures
         public DbSet<P_BUSCA_OCORRENCIA> BuscaOcorrencia { get; set; }

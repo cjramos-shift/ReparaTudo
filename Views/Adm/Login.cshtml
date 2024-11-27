@@ -1,25 +1,36 @@
 @{
     @* Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml"; *@
+    Layout = "";
+    ViewBag.Title = "Login";
 }
+
+<link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap.min.css")" />
+<link rel="stylesheet" href="@Url.Content("~/lib/bootstrap/dist/css/bootstrap-reboot.min.css")" />
+<link rel="stylesheet" href="@Url.Content("~/css/login.css")" asp-append-version="true" />
 
 @model LoginViewModel
 
-<form asp-action="Login" method="post">
-    <div>
-        <label asp-for="Username"></label>
-        <input asp-for="Username" />
-        <span asp-validation-for="Username"></span>
-    </div>
-    <div>
-        <label asp-for="Password"></label>
-        <input asp-for="Password" type="password" />
-        <span asp-validation-for="Password"></span>
-    </div>
-    <div>
-        <input asp-for="RememberMe" type="checkbox" />
-        <label asp-for="RememberMe"></label>
-    </div>
-    <button type="submit">Login</button>
-</form>
+<main class="d-flex align-items-center py-4 bg-body-tertiary">
+    <form class="form-signin w-100 m-auto" asp-action="Login" method="post">
+        <div class="text-center">
+            <img src="@Url.Content("~/images/icon/Logo.png")" alt="Repara Tudo - Serviços e Reparos" width="150" />
+        </div>
+        <div>
+            <label asp-for="Username"></label>
+            <input class="form-control" asp-for="Username" />
+            <span asp-validation-for="Username"></span>
+        </div>
+        <div>
+            <label asp-for="Password"></label>
+            <input class="form-control" asp-for="Password" type="password" />
+            <span asp-validation-for="Password"></span>
+        </div>
+        <div>
+            <input class="form-check-input" asp-for="RememberMe" type="checkbox" />
+            <label asp-for="RememberMe"></label>
+        </div>
+        <button class="btn btn-primary w-100 py-2" type="submit">Entrar</button>
+    </form>
+</main>
 
 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
