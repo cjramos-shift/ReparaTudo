@@ -9,6 +9,10 @@
       "PackagePath": "staticwebassets/css/index.css"
     },
     {
+      "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/css/login.css",
+      "PackagePath": "staticwebassets/css/login.css"
+    },
+    {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/css/site.css",
       "PackagePath": "staticwebassets/css/site.css"
     },
@@ -91,6 +95,10 @@
     {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/images/site/vidraceiro.jpg",
       "PackagePath": "staticwebassets/images/site/vidraceiro.jpg"
+    },
+    {
+      "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/cliente.js",
+      "PackagePath": "staticwebassets/js/cliente.js"
     },
     {
       "Id": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/ocorrencia.js",

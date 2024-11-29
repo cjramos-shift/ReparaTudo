@@ -26,16 +26,20 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL0RlZmF1bHQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/ListaClientes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL0xpc3RhQ2xpZW50ZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/ListaUsuarios.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL0xpc3RhVXN1YXJpb3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL0xvZ2luLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Ocorrencia.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL09jb3JyZW5jaWEuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
-[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Parametro.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtL1BhcmFtZXRyby5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Adm/Usuario.cshtml]
@@ -60,6 +64,18 @@ build_metadata.AdditionalFiles.CssScope =
 
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Home/_SolicitaOrcamento.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9fU29saWNpdGFPcmNhbWVudG8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Parametro/EditaParametro.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGFyYW1ldHJvL0VkaXRhUGFyYW1ldHJvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Parametro/EditaStatus.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGFyYW1ldHJvL0VkaXRhU3RhdHVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Parametro/ListaParametros.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUGFyYW1ldHJvL0xpc3RhUGFyYW1ldHJvcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/Views/Shared/Error.cshtml]

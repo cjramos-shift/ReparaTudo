@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "bvKcjbDrFE1JMnNIJtaT8gtMvoO9uPn0OvkLrkqt/88=",
+  "Hash": "bV6tjDXCkxNSnMyZyDJ27x/nmYDfTVTiSURHjuxZTKQ=",
   "Source": "ReparaTudo",
   "BasePath": "_content/ReparaTudo",
   "Mode": "Default",
@@ -72,6 +72,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/css/index.css"
+    },
+    {
+      "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/css/login.css",
+      "SourceId": "ReparaTudo",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/",
+      "BasePath": "_content/ReparaTudo",
+      "RelativePath": "css/login.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/login.css"
     },
     {
       "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/css/site.css",
@@ -471,6 +490,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot/images/site/vidraceiro.jpg"
+    },
+    {
+      "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/cliente.js",
+      "SourceId": "ReparaTudo",
+      "SourceType": "Discovered",
+      "ContentRoot": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/",
+      "BasePath": "_content/ReparaTudo",
+      "RelativePath": "js/cliente.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/js/cliente.js"
     },
     {
       "Identity": "/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/wwwroot/js/ocorrencia.js",
