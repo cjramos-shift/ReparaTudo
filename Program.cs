@@ -20,18 +20,18 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             options.AccessDeniedPath = "/Home/Index"; // Página de acesso negado
             options.SlidingExpiration = false;
             //options.ExpireTimeSpan = TimeSpan.FromSeconds(40);
-             options.ExpireTimeSpan = TimeSpan.FromHours(1);
+            options.ExpireTimeSpan = TimeSpan.FromHours(1);
 
             options.Events = new CookieAuthenticationEvents
             {
                 OnValidatePrincipal = context =>
                 {
-                // Aqui você pode adicionar uma lógica personalizada, se necessário
-                if (DateTime.UtcNow > context.Properties.IssuedUtc + options.ExpireTimeSpan)
-                {
-                    context.RejectPrincipal();
-                }
-                return Task.CompletedTask;
+                    // Aqui você pode adicionar uma lógica personalizada, se necessário
+                    if (DateTime.UtcNow > context.Properties.IssuedUtc + options.ExpireTimeSpan)
+                    {
+                        context.RejectPrincipal();
+                    }
+                    return Task.CompletedTask;
                 }
             };
         });

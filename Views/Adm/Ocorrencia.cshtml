@@ -19,7 +19,6 @@
                     @class = "form-select"
                 })
         </div>
-    using System.Runtime.InteropServices;
         @Html.ValidationMessageFor(model => model.IdStatus, null, new { @class = "text-danger" })
 
         <div class="col-md-6">
@@ -176,7 +175,7 @@
         </ul>
 
         @* <form asp-action="UploadAnexos" method="post" enctype="multipart/form-data"> *@
-        <div class="row">
+        <div class="row align-items-center">
             <div class="col-md-8">
                 <input type="hidden" name="ocorrenciaId" value="@Model.IdOcorrencia" />
                 <div class="mb-3">
@@ -184,7 +183,7 @@
                     <input type="file" name="arquivos" multiple class="form-control" id="arquivos" />
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4 d-flex align-items-center">
                 <a href="@Url.Action("SalvaAnexo", "Adm")" class="btn btn-primary">Salvar anexo</a>
             </div>
         </div>

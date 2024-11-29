@@ -1,0 +1,82 @@
+@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+
+@{
+    Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+    ViewBag.Title = "Parâmetros";
+}
+
+@model IEnumerable<ReparaTudo.ParametrosViewModel>
+
+<div class="container-fluid mt-4">
+    <h2>Lista de Parâmetros</h2>
+
+    <!-- Grid 1: Grupos e Serviços -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4>Grupos e Serviços</h4>
+            <button class="btn btn-primary"
+                onclick="window.location.href='@Url.Action("AdicionarGrupoServico", "Parametro")'">
+                Adicionar Grupo/Serviço
+            </button>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Grupo</th>
+                        <th>Serviço</th>
+                        <th>Grupo Ativo</th>
+                        <th>Serviço Ativo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a id="GrupoTipo_@item.Id" class="btn btn-orcamento" asp-controller="Parametro"
+                                    asp-action="EditaParametro" asp-route-id="@item.Id">Editar</a>
+                            </td>
+                            <td>@item.GrupoDescricao</td>
+                            <td>@item.ServicoDescricao</td>
+                            <td>@(item.GrupoAtivo ? "Ativo" : "Inativo")</td>
+                            <td>@(item.ServicoAtivo ? "Ativo" : "Inativo")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Grid 2: Status -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h4>Status</h4>
+            <button class="btn btn-primary"
+                onclick="window.location.href='@Url.Action("AdicionarStatus", "Parametro")'">
+                Adicionar Status
+            </button>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Ativo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var status in ViewBag.Status)
+                    {
+                        <tr>
+                            <td>@status.Descricao</td>
+                            <td>@(status.Ativo ? "Sim" : "Não")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

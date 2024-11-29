@@ -54,19 +54,6 @@ public class AdmController : Controller
         return View(ocorrencias);
     }
 
-    [Authorize]
-    public IActionResult Parametro()
-    {
-        var userProfile = User.FindFirst("Profile")?.Value;
-
-        if (userProfile != "Adm")
-        {
-            return Unauthorized(); // Bloqueia usuários que não são Admin
-        }
-
-        return View();
-    }
-
     [Authorize, HttpGet]
     public async Task<IActionResult> Cliente(int id)
     {
@@ -102,37 +89,45 @@ public class AdmController : Controller
             return View(model); // Retorna a mesma View se os dados forem inválidos
         }
 
-        // Atualiza o cliente
-        var cliente = await _context.CLIENTE.FindAsync(model.ClienteId);
-        if (cliente != null)
+        try
         {
-            cliente.Nome = model.Nome;
-            cliente.CPF = model.Cpf;
-            cliente.Email = model.Email;
-            cliente.Telefone = model.Telefone;
-            cliente.Celular = model.Celular;
-            cliente.Ativo = model.Ativo;
-        }
+            // Atualiza o cliente
+            var cliente = await _context.CLIENTE.FindAsync(model.ClienteId);
+            if (cliente != null)
+            {
+                cliente.Nome = model.Nome;
+                cliente.CPF = model.Cpf;
+                cliente.Email = model.Email;
+                cliente.Telefone = model.Telefone;
+                cliente.Celular = model.Celular;
+                cliente.Ativo = model.Ativo;
+            }
 
-        // Atualiza o endereço
-        var endereco = await _context.ENDERECO.FindAsync(model.EnderecoId);
-        if (endereco != null)
+            // Atualiza o endereço
+            var endereco = await _context.ENDERECO.FindAsync(model.EnderecoId);
+            if (endereco != null)
+            {
+                endereco.CEP = model.Cep;
+                endereco.Logradouro = model.Logradouro;
+                endereco.Bairro = model.Bairro;
+                endereco.Cidade = model.Cidade;
+                endereco.Estado = model.Estado;
+                endereco.Numero = model.Numero;
+                endereco.Complemento = model.Complemento;
+                endereco.Ativo = true;
+            }
+
+            // Salva as alterações no banco
+            await _context.SaveChangesAsync();
+
+            // Redireciona para uma página ou exibe uma mensagem de sucesso
+            // return RedirectToAction("Cliente", new { id = model.ClienteId });
+            return Json(new { success = true, message = "Cliente atualizado com sucesso." });
+        }
+        catch (Exception ex)
         {
-            endereco.CEP = model.Cep;
-            endereco.Logradouro = model.Logradouro;
-            endereco.Bairro = model.Bairro;
-            endereco.Cidade = model.Cidade;
-            endereco.Estado = model.Estado;
-            endereco.Numero = model.Numero;
-            endereco.Complemento = model.Complemento;
-            endereco.Ativo = true;
+            return Json(new { success = false, message = "O sistema não conseguiu atualizar as informações." });
         }
-
-        // Salva as alterações no banco
-        await _context.SaveChangesAsync();
-
-        // Redireciona para uma página ou exibe uma mensagem de sucesso
-        return RedirectToAction("Cliente", new { id = model.ClienteId });
     }
 
     [Authorize]
@@ -149,19 +144,6 @@ public class AdmController : Controller
 
         var clientes = _context.V_CLIENTES.OrderBy(x => x.Nome).ToPagedList(pageNumber, pageSize); // Cria a paginação;
         return View(clientes);
-    }
-
-    [Authorize]
-    public IActionResult ListaParametros()
-    {
-        var userProfile = User.FindFirst("Profile")?.Value;
-
-        if (userProfile != "Adm")
-        {
-            return Unauthorized(); // Bloqueia usuários que não são Admin
-        }
-
-        return View();
     }
 
     [Authorize]

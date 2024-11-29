@@ -6,7 +6,7 @@
 
 <div class="container mt-4">
     <h2>Detalhes do Cliente</h2>
-    <form asp-controller="Adm" asp-action="AtualizaCliente" method="post" class="container mt-4">
+    <form id="formCliente" asp-controller="Adm" asp-action="AtualizaCliente" method="post" class="container mt-4">
         <h4>Dados Pessoais</h4>
         @Html.HiddenFor(m => m.ClienteId)
         @Html.HiddenFor(m => m.EnderecoId)
@@ -92,3 +92,5 @@
         </div>
     </form>
 </div>
+
+<script src="~/js/cliente.js" asp-append-version="true"></script>
