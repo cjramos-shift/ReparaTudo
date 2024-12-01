@@ -1,0 +1,84 @@
+@{
+    Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+    ViewBag.Title = "Grupo e Serviço";
+}
+
+
+<div class="container mt-4">
+    <h2>Cadastro de Grupo e Serviço</h2>
+
+    @if (TempData["MensagemSucesso"] != null)
+    {
+        <div class="alert alert-success">@TempData["MensagemSucesso"]</div>
+    }
+    @if (TempData["MensagemErro"] != null)
+    {
+        <div class="alert alert-danger">@TempData["MensagemErro"]</div>
+    }
+
+    <!-- Cadastro de Grupo -->
+    <div class="mt-4">
+        <h4>Cadastrar Novo Grupo</h4>
+        <form asp-action="CadastraGrupo" method="post">
+            <div class="row">
+                <div class="col-md-8">
+                    <input type="text" name="descricaoGrupo" class="form-control" placeholder="Descrição do Grupo"
+                        required />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-success">Salvar Grupo</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Cadastro de Serviço -->
+    <div class="mt-4">
+        <h4>Cadastrar Novo Serviço</h4>
+        <form asp-action="CadastraServico" method="post">
+            <div class="row">
+                <div class="col-md-8">
+                    <input type="text" name="descricaoServico" class="form-control" placeholder="Descrição do Serviço"
+                        required />
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-success">Salvar Serviço</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Amarração de Grupo e Serviço -->
+    <div class="mt-4">
+        <h4>Amarrar Grupo e Serviço</h4>
+        <form asp-action="AmarraGrupoServico" method="post">
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="grupoId">Grupo</label>
+                    <select name="grupoId" id="grupoId" class="form-select">
+                        <option value="0">Selecione um grupo</option>
+                        @foreach (var grupo in ViewBag.Grupos)
+                        {
+                            <option value="@grupo.Value">@grupo.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="servicoId">Serviço</label>
+                    <select name="servicoId" id="servicoId" class="form-select">
+                        <option value="0">Selecione um serviço</option>
+                        @foreach (var servico in ViewBag.Servicos)
+                        {
+                            <option value="@servico.Value">@servico.Text</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Salvar Associação</button>
+            </div>
+        </form>
+    </div>
+</div>

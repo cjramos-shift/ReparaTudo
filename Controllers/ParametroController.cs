@@ -40,6 +40,19 @@ public class ParametroController : Controller
     }
 
     [Authorize]
+    public IActionResult EditaGrupoServico(int id)
+    {
+        var userProfile = User.FindFirst("Profile")?.Value;
+
+        if (userProfile != "Adm")
+        {
+            return Unauthorized(); // Bloqueia usuários que não são Admin
+        }
+
+        return View();
+    }
+
+    [Authorize]
     public IActionResult EditaStatus(int id)
     {
         var userProfile = User.FindFirst("Profile")?.Value;
@@ -74,15 +87,91 @@ public class ParametroController : Controller
         return View(grupoServicos);
     }
 
-
-    public IActionResult AdicionarGrupoServico()
+    // Método para cadastrar um novo Grupo
+    [HttpPost]
+    public IActionResult CadastraGrupo(string descricaoGrupo)
     {
-        return View(); // View para adicionar grupo/serviço
+        if (string.IsNullOrEmpty(descricaoGrupo))
+        {
+            TempData["MensagemErro"] = "A descrição do grupo não pode estar vazia.";
+        }
+        else
+        {
+            var novoGrupo = new Grupo
+            {
+                Descricao = descricaoGrupo,
+                Ativo = true
+            };
+
+            _context.GRUPO.Add(novoGrupo);
+            _context.SaveChanges();
+
+            TempData["MensagemSucesso"] = "Grupo cadastrado com sucesso.";
+        }
+
+        return RedirectToAction("ListaParametros");
     }
 
+    // Método para cadastrar um novo Serviço
+    [HttpPost, Authorize]
+    public IActionResult CadastraServico(string descricaoServico)
+    {
+        if (string.IsNullOrEmpty(descricaoServico))
+        {
+            TempData["MensagemErro"] = "A descrição do serviço não pode estar vazia.";
+        }
+        else
+        {
+            var novoServico = new Servico
+            {
+                Descricao = descricaoServico,
+                Ativo = true
+            };
+
+            _context.SERVICO.Add(novoServico);
+            _context.SaveChanges();
+            TempData["MensagemSucesso"] = "Serviço cadastrado com sucesso.";
+        }
+
+        return RedirectToAction("AdicionarGrupoServico");
+    }
+
+    // Método para amarrar Grupo e Serviço
+    [HttpPost, Authorize]
+    public IActionResult AmarraGrupoServico(int grupoId, int servicoId)
+    {
+        if (grupoId == 0 || servicoId == 0)
+        {
+            TempData["MensagemErro"] = "Selecione um grupo e um serviço válidos.";
+        }
+        else
+        {
+            var grupoServico = new GrupoServico
+            {
+                IdGrupo = grupoId,
+                IdServico = servicoId
+            };
+
+            _context.GRUPO_SERVICO.Add(grupoServico);
+            _context.SaveChanges();
+            TempData["MensagemSucesso"] = "Grupo e serviço associados com sucesso.";
+        }
+
+        return RedirectToAction("AdicionarGrupoServico");
+    }
+
+    [Authorize]
+    public IActionResult AdicionaGrupoServico()
+    {
+        ViewBag.Grupos = new SelectList(_context.GRUPO.Where(g => g.Ativo), "ID", "DESCRICAO");
+        ViewBag.Servicos = new SelectList(_context.SERVICO.Where(s => s.Ativo), "ID", "DESCRICAO");
+        return View(); 
+    }
+
+    [Authorize]
     public IActionResult AdicionarStatus()
     {
-        return View(); // View para adicionar status
+        return View(); 
     }
 
 }
