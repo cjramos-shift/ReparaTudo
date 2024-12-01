@@ -24,7 +24,6 @@
             <table class="table table-bordered">
                 <thead>
                     <tr>
-                        <th></th>
                         <th>Grupo</th>
                         <th>Serviço</th>
                         <th>Grupo Ativo</th>
@@ -35,10 +34,6 @@
                     @foreach (var item in Model)
                     {
                         <tr>
-                            <td>
-                                <a id="GrupoTipo_@item.Id" class="btn btn-orcamento" asp-controller="Parametro"
-                                    asp-action="EditaGrupoServico" asp-route-id="@item.Id">Editar</a>
-                            </td>
                             <td>@item.GrupoDescricao</td>
                             <td>@item.ServicoDescricao</td>
                             <td>@(item.GrupoAtivo ? "Ativo" : "Inativo")</td>

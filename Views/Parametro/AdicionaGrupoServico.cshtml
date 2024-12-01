@@ -4,8 +4,8 @@
 }
 
 
-<div class="container mt-4">
-    <h2>Cadastro de Grupo e Serviço</h2>
+<div class="container-fluid mt-4">
+    <h2>Grupo e Serviço</h2>
 
     @if (TempData["MensagemSucesso"] != null)
     {
@@ -18,7 +18,7 @@
 
     <!-- Cadastro de Grupo -->
     <div class="mt-4">
-        <h4>Cadastrar Novo Grupo</h4>
+        <h4>Cadastrar de Grupo</h4>
         <form asp-action="CadastraGrupo" method="post">
             <div class="row">
                 <div class="col-md-8">
@@ -34,7 +34,7 @@
 
     <!-- Cadastro de Serviço -->
     <div class="mt-4">
-        <h4>Cadastrar Novo Serviço</h4>
+        <h4>Cadastrar de Serviço</h4>
         <form asp-action="CadastraServico" method="post">
             <div class="row">
                 <div class="col-md-8">
@@ -50,7 +50,7 @@
 
     <!-- Amarração de Grupo e Serviço -->
     <div class="mt-4">
-        <h4>Amarrar Grupo e Serviço</h4>
+        <h4>Relacionar Grupo e Serviço</h4>
         <form asp-action="AmarraGrupoServico" method="post">
             <div class="row">
                 <div class="col-md-6">

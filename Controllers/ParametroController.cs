@@ -109,11 +109,11 @@ public class ParametroController : Controller
             TempData["MensagemSucesso"] = "Grupo cadastrado com sucesso.";
         }
 
-        return RedirectToAction("ListaParametros");
+        return RedirectToAction("AdicionaGrupoServico");
     }
 
     // Método para cadastrar um novo Serviço
-    [HttpPost, Authorize]
+    [HttpPost]
     public IActionResult CadastraServico(string descricaoServico)
     {
         if (string.IsNullOrEmpty(descricaoServico))
@@ -130,10 +130,11 @@ public class ParametroController : Controller
 
             _context.SERVICO.Add(novoServico);
             _context.SaveChanges();
+
             TempData["MensagemSucesso"] = "Serviço cadastrado com sucesso.";
         }
 
-        return RedirectToAction("AdicionarGrupoServico");
+        return RedirectToAction("AdicionaGrupoServico");
     }
 
     // Método para amarrar Grupo e Serviço
@@ -154,17 +155,19 @@ public class ParametroController : Controller
 
             _context.GRUPO_SERVICO.Add(grupoServico);
             _context.SaveChanges();
+
             TempData["MensagemSucesso"] = "Grupo e serviço associados com sucesso.";
         }
 
-        return RedirectToAction("AdicionarGrupoServico");
+        return RedirectToAction("AdicionaGrupoServico");
     }
 
     [Authorize]
     public IActionResult AdicionaGrupoServico()
     {
-        ViewBag.Grupos = new SelectList(_context.GRUPO.Where(g => g.Ativo), "ID", "DESCRICAO");
-        ViewBag.Servicos = new SelectList(_context.SERVICO.Where(s => s.Ativo), "ID", "DESCRICAO");
+        ViewBag.Grupos = new SelectList(_context.GRUPO.Where(g => g.Ativo), "Id", "Descricao");
+        ViewBag.Servicos = new SelectList(_context.SERVICO.Where(s => s.Ativo), "Id", "Descricao");
+        
         return View(); 
     }
 
