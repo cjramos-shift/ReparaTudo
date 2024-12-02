@@ -191,7 +191,7 @@ public class AdmController : Controller
                 new SelectListItem { Value = "0", Text = "Selecione" }
             };
 
-            grupos.AddRange(_context.GRUPO.Select(g => new SelectListItem { Value = g.Id.ToString(), Text = g.Descricao.ToString() }).ToList());
+            grupos.AddRange(_context.GRUPO.Where(a => a.Ativo == true).Select(g => new SelectListItem { Value = g.Id.ToString(), Text = g.Descricao.ToString() }).ToList());
 
             var servicos = _context.GRUPO_SERVICO
                 .Where(gs => gs.IdGrupo == ocorrencia.IdGrupo)
@@ -205,7 +205,7 @@ public class AdmController : Controller
                       }).ToList();
 
             var responsaveis = _context.USUARIO.Select(u => new SelectListItem { Value = u.Id.ToString(), Text = u.Nome.ToString() }).ToList();
-            var status = _context.STATUS.Select(s => new SelectListItem { Value = s.Id.ToString(), Text = s.Descricao.ToString() }).ToList();
+            var status = _context.STATUS.Where(a => a.Ativo == true).Select(s => new SelectListItem { Value = s.Id.ToString(), Text = s.Descricao.ToString() }).ToList();
 
             var anexos = _context.OCORRENCIA_HISTORICO
                 .Where(oh => oh.Ocorrencia == id && oh.Anexo != null) // Filtra pelo ID da ocorrência e verifica se há anexos
@@ -336,6 +336,8 @@ public class AdmController : Controller
             return NotFound("Anexo não encontrado.");
 
         var localPath = Path.Combine(Path.GetTempPath(), anexo.Nome);
+        // Extrai o nome do arquivo com a extensão
+        string fileNameWithExtension = Path.GetFileName(anexo.Diretorio);
 
         try
         {
@@ -344,7 +346,11 @@ public class AdmController : Controller
 
             // Retorna o arquivo para o cliente
             var fileBytes = await System.IO.File.ReadAllBytesAsync(localPath);
-            return File(fileBytes, "application/octet-stream", anexo.Nome);
+            return File(fileBytes, anexo.Extensao, fileNameWithExtension);
+        }
+        catch (Exception ex)
+        {
+            return NotFound("Erro ao baixar arquivo");
         }
         finally
         {
@@ -355,23 +361,27 @@ public class AdmController : Controller
     }
 
     [Authorize, HttpPost]
-    public async Task<IActionResult> UploadAnexos(int ocorrenciaId, List<IFormFile> arquivos, [FromServices] FtpService ftpService)
+    public async Task<IActionResult> UploadAnexos(int ocorrenciaId, IEnumerable<IFormFile> files, [FromServices] FtpService ftpService)
     {
-        if (arquivos == null || !arquivos.Any())
+        if (files == null || !files.Any())
             return BadRequest("Nenhum arquivo enviado.");
 
         var anexosIds = new List<int>(); // Lista para armazenar os IDs dos anexos salvos
 
-        foreach (var arquivo in arquivos)
+        foreach (var arquivo in files)
         {
             if (arquivo.Length == 0)
                 continue;
 
-            var fileName = $"{Guid.NewGuid()}_{arquivo.FileName}";
+            var fileName = ftpService.RemoveCaracterEspecial($"{Guid.NewGuid()}_{arquivo.FileName}");
+            //var fileName = ftpService.RemoveCaracterEspecial($"{arquivo.FileName}");
+            var filePath = $"Anexos/{ocorrenciaId}/{fileName}";
             var localPath = Path.Combine(Path.GetTempPath(), fileName);
 
             try
             {
+                await ftpService.VerificaDiretorioFtp(filePath);
+
                 // Salva temporariamente o arquivo no servidor
                 using (var stream = new FileStream(localPath, FileMode.Create))
                 {
@@ -379,14 +389,17 @@ public class AdmController : Controller
                 }
 
                 // Faz upload para o FTP
-                await ftpService.UploadFileAsync(localPath, fileName);
+                // await ftpService.UploadFileAsync(localPath, filePath);
+                ftpService.UploadFile(localPath, filePath);
 
                 // Salva no banco de dados
                 var anexo = new Anexo
                 {
                     Nome = arquivo.FileName,
-                    Diretorio = fileName
+                    Extensao = arquivo.ContentType,
+                    Diretorio = filePath
                 };
+
                 _context.ANEXO.Add(anexo);
                 await _context.SaveChangesAsync();
 
@@ -398,6 +411,7 @@ public class AdmController : Controller
                     Ocorrencia = ocorrenciaId,
                     Anexo = anexo.Id
                 };
+
                 _context.OCORRENCIA_HISTORICO.Add(historico);
             }
             finally
