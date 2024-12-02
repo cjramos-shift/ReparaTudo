@@ -120,14 +120,14 @@
     <div class="mt-4">
         @* <label><b>Histórico:</b></label> *@
         
-        <div class="accordion" id="accordionExample">
+        <div class="accordion" id="accordionHistorico">
             <div class="accordion-item">
               <h2 class="accordion-header">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistorico" aria-expanded="true" aria-controls="collapseHistorico">
                   Histórico
                 </button>
               </h2>
-              <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+              <div id="collapseHistorico" class="accordion-collapse collapse show" data-bs-parent="#accordionHistorico">
                 <div class="accordion-body">
                   @if (ViewBag.ListaHistorico != null)
                     {
@@ -158,36 +158,47 @@
             </div>
         </div>
 
-
-        <label><b>Anexos:</b></label>
-        <ul>
-            @foreach (var anexo in ViewBag.Anexos)
-            {
-                <li>
-                    <a href="@Url.Action("DownloadAnexo", "Adm", new { anexoId = anexo.Id })">
-                        @anexo.NomeArquivo
-                    </a>
-                </li>
-                <li>
-                    @anexo.DataCriacao
-                </li>
-            }
-        </ul>
-
-        @* <form asp-action="UploadAnexos" method="post" enctype="multipart/form-data"> *@
-        <div class="row align-items-center">
-            <div class="col-md-8">
-                <input type="hidden" name="ocorrenciaId" value="@Model.IdOcorrencia" />
-                <div class="mb-3">
-                    <label for="arquivos" class="form-label">Selecione os arquivos</label>
-                    <input type="file" name="arquivos" multiple class="form-control" id="arquivos" />
+        <div class="accordion" id="accordionAnexo">
+           <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAnexos" aria-expanded="true" aria-controls="collapseAnexos">
+                  Anexos
+                </button>
+              </h2>
+              <div id="collapseAnexos" class="accordion-collapse collapse show" data-bs-parent="#accordionAnexo">
+                <div class="accordion-body">
+                    <div class="my-2">
+                        <ul class="list-group">
+                            @foreach (var anexo in ViewBag.Anexos)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <a href="@Url.Action("DownloadAnexo", "Adm", new { anexoId = anexo.Id })">
+                                        @anexo.NomeArquivo
+                                    </a>
+                                    &nbsp; <i>Anexado em: @anexo.DataCriacao.ToString("dd/MM/yyyy HH:mm")</i>
+                                </li>
+                            }
+                        </ul>
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-4 d-flex align-items-center">
-                <a href="@Url.Action("SalvaAnexo", "Adm")" class="btn btn-primary">Salvar anexo</a>
-            </div>
+              </div> 
+           </div>
         </div>
-        @* </form> *@
+        
+        <form enctype="multipart/form-data">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <input type="hidden" id="ocorrenciaId" name="ocorrenciaId" value="@Model.IdOcorrencia" />
+                    <div class="mb-3">
+                        <label for="arquivos" class="form-label">Selecione os arquivos</label>
+                        <input type="file" name="arquivos" multiple class="form-control" id="arquivos" />
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-items-center">
+                    <button type="button" id="btnSalvaAnexo" class="btn btn-primary">Salvar anexo</button>
+                </div>
+            </div>        
+        </form>
 
         <div class="input-group">
             <span class="input-group-text">Comentário</span>

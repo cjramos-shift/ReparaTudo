@@ -30,6 +30,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+document.getElementById("btnSalvaAnexo").addEventListener("click", function () {
+    const input = document.getElementById("arquivos");
+    const ocorrenciaId = document.getElementById("ocorrenciaId").value;
+    const files = input.files;
+
+    if (files.length === 0) {
+        alert("Selecione pelo menos um arquivo.");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("ocorrenciaId", ocorrenciaId); // Adiciona o ID
+    
+    for (let i = 0; i < files.length; i++) {
+        formData.append("files", files[i]);
+    }
+
+    fetch("/Adm/UploadAnexos", {
+        method: "POST",
+        body: formData
+    }).then(response => {
+        if (response.ok) {
+            return response.json();
+        } else {
+            throw new Error("Erro ao enviar arquivos.");
+        }
+    }).then(data => {
+        console.log("Sucesso:", data);
+        alert("Arquivos enviados com sucesso!");
+    }).catch(error => {
+        console.error("Erro:", error);
+        alert("Erro ao enviar os arquivos.");
+    });
+});
+
 document.getElementById("dropGrupo").addEventListener("change", function () {
     var grupoId = this.value;
     var servicoDropdown = document.getElementById("dropServico");
