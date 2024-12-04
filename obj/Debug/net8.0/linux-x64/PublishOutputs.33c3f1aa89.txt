@@ -1,7 +1,0 @@
-/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/linux-x64/publish/ReparaTudo
-/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/linux-x64/publish/appsettings.Development.json
-/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/linux-x64/publish/appsettings.json
-/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/linux-x64/publish/ReparaTudo.dll
-/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/linux-x64/publish/ReparaTudo.deps.json
-/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/linux-x64/publish/ReparaTudo.runtimeconfig.json
-/home/cjramos/snap/projetos/vscode-workspace/ReparaTudo/bin/Debug/net8.0/linux-x64/publish/ReparaTudo.pdb
