@@ -1,13 +1,13 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
-using Minio;
+// using Minio;
 using ReparaTudo;
 
 var builder = WebApplication.CreateBuilder(args);
 
-string endpoint = builder.Configuration.GetSection("Minio")["Endpoint"] ?? throw new ArgumentException("Invalid Endpoint");
-string accessKey = builder.Configuration.GetSection("Minio")["AccessKey"] ?? throw new ArgumentException("Invalid Access Key");
-string secretKey = builder.Configuration.GetSection("Minio")["SecretKey"] ?? throw new ArgumentException("Invalid Secret Key");
+// string endpoint = builder.Configuration.GetSection("Minio")["Endpoint"] ?? throw new ArgumentException("Invalid Endpoint");
+// string accessKey = builder.Configuration.GetSection("Minio")["AccessKey"] ?? throw new ArgumentException("Invalid Access Key");
+// string secretKey = builder.Configuration.GetSection("Minio")["SecretKey"] ?? throw new ArgumentException("Invalid Secret Key");
 
 // Configurando o DbContext com MySQL
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -41,11 +41,11 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
             };
         });
 
-builder.Services.AddMinio(configureClient => configureClient
-          .WithEndpoint(endpoint)
-          .WithCredentials(accessKey, secretKey)
-          .WithSSL(false)
-          .Build());
+// builder.Services.AddMinio(configureClient => configureClient
+//           .WithEndpoint(endpoint)
+//           .WithCredentials(accessKey, secretKey)
+//           .WithSSL(false)
+//           .Build());
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
