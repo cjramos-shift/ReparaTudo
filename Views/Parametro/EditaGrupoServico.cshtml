@@ -1,4 +1,40 @@
+@model ParametrosViewModel
+
 @{
     Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
     ViewBag.Title = "Grupo e Serviço";
+}
+
+<h2>Editar Grupo e Serviço</h2>
+
+@using (Html.BeginForm("Parametro", "SalvaGrupoServico", FormMethod.Post))
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.GrupoDescricao, "Grupo")
+        @Html.TextBoxFor(model => model.GrupoDescricao, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.GrupoDescricao, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.GrupoAtivo, "Serviço Ativo")
+        @Html.CheckBoxFor(model => model.GrupoAtivo, new { @class = "form-check-input" })
+        @Html.ValidationMessageFor(model => model.GrupoAtivo, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ServicoDescricao, "Serviço")
+        @Html.TextAreaFor(model => model.ServicoDescricao, new { @class = "form-control", rows = 3 })
+        @Html.ValidationMessageFor(model => model.ServicoDescricao, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ServicoAtivo, "Serviço Ativo")
+        @Html.CheckBoxFor(model => model.ServicoAtivo, new { @class = "form-check-input" })
+        @Html.ValidationMessageFor(model => model.ServicoAtivo, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a href="@Url.Action("Parametro", "ListaParametros")" class="btn btn-secondary">Voltar</a>
 }

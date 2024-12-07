@@ -146,32 +146,6 @@ public class AdmController : Controller
         return View(clientes);
     }
 
-    [Authorize]
-    public IActionResult ListaUsuarios()
-    {
-        var userProfile = User.FindFirst("Profile")?.Value;
-
-        if (userProfile != "Adm")
-        {
-            return Unauthorized(); // Bloqueia usuários que não são Admin
-        }
-
-        return View();
-    }
-
-    [Authorize]
-    public IActionResult Usuario()
-    {
-        var userProfile = User.FindFirst("Profile")?.Value;
-
-        if (userProfile != "Adm")
-        {
-            return Unauthorized(); // Bloqueia usuários que não são Admin
-        }
-
-        return View();
-    }
-
     public IActionResult Login()
     {
         return View();
@@ -326,105 +300,6 @@ public class AdmController : Controller
             ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
             return Json(new { success = false, message = "Campos preenchidos de forma incorreta." });
         }
-    }
-
-    [Authorize, HttpGet]
-    public async Task<IActionResult> DownloadAnexo(int anexoId, [FromServices] FtpService ftpService)
-    {
-        var anexo = await _context.ANEXO.FindAsync(anexoId);
-        if (anexo == null)
-            return NotFound("Anexo não encontrado.");
-
-        var localPath = Path.Combine(Path.GetTempPath(), anexo.Nome);
-        // Extrai o nome do arquivo com a extensão
-        string fileNameWithExtension = Path.GetFileName(anexo.Diretorio);
-
-        try
-        {
-            // Faz o download do arquivo do FTP
-            await ftpService.DownloadFileAsync(anexo.Diretorio, localPath);
-
-            // Retorna o arquivo para o cliente
-            var fileBytes = await System.IO.File.ReadAllBytesAsync(localPath);
-            return File(fileBytes, anexo.Extensao, fileNameWithExtension);
-        }
-        catch (Exception ex)
-        {
-            return NotFound("Erro ao baixar arquivo");
-        }
-        finally
-        {
-            // Remove o arquivo temporário
-            if (System.IO.File.Exists(localPath))
-                System.IO.File.Delete(localPath);
-        }
-    }
-
-    [Authorize, HttpPost]
-    public async Task<IActionResult> UploadAnexos(int ocorrenciaId, IEnumerable<IFormFile> files, [FromServices] FtpService ftpService)
-    {
-        if (files == null || !files.Any())
-            return BadRequest("Nenhum arquivo enviado.");
-
-        var anexosIds = new List<int>(); // Lista para armazenar os IDs dos anexos salvos
-
-        foreach (var arquivo in files)
-        {
-            if (arquivo.Length == 0)
-                continue;
-
-            var fileName = ftpService.RemoveCaracterEspecial($"{Guid.NewGuid()}_{arquivo.FileName}");
-            //var fileName = ftpService.RemoveCaracterEspecial($"{arquivo.FileName}");
-            var filePath = $"Anexos/{ocorrenciaId}/{fileName}";
-            var localPath = Path.Combine(Path.GetTempPath(), fileName);
-
-            try
-            {
-                await ftpService.VerificaDiretorioFtp(filePath);
-
-                // Salva temporariamente o arquivo no servidor
-                using (var stream = new FileStream(localPath, FileMode.Create))
-                {
-                    await arquivo.CopyToAsync(stream);
-                }
-
-                // Faz upload para o FTP
-                // await ftpService.UploadFileAsync(localPath, filePath);
-                ftpService.UploadFile(localPath, filePath);
-
-                // Salva no banco de dados
-                var anexo = new Anexo
-                {
-                    Nome = arquivo.FileName,
-                    Extensao = arquivo.ContentType,
-                    Diretorio = filePath
-                };
-
-                _context.ANEXO.Add(anexo);
-                await _context.SaveChangesAsync();
-
-                anexosIds.Add(anexo.Id); // Adiciona o ID à lista
-
-                // Salva o histórico com a referência ao anexo
-                var historico = new OcorrenciaHistorico
-                {
-                    Ocorrencia = ocorrenciaId,
-                    Anexo = anexo.Id
-                };
-
-                _context.OCORRENCIA_HISTORICO.Add(historico);
-            }
-            finally
-            {
-                // Remove o arquivo temporário
-                if (System.IO.File.Exists(localPath))
-                    System.IO.File.Delete(localPath);
-            }
-        }
-
-        await _context.SaveChangesAsync();
-
-        return Ok(new { Message = "Arquivos enviados com sucesso.", AnexosIds = anexosIds });
     }
 
     [HttpPost]

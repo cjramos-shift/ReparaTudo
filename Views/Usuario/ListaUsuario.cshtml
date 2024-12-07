@@ -1,0 +1,57 @@
+@using X.PagedList;
+@using X.PagedList.Mvc.Core;
+
+@model IEnumerable<UsuarioGridViewModel>
+
+@{
+    Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
+    ViewBag.Title = "Usuários";
+}
+
+
+<h2>Usuários</h2>
+
+<a href="@Url.Action("Create", "Usuario")" class="btn btn-primary mb-3">Criar Novo Usuário</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Login</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Telefone</th>
+            <th>Perfis</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@usuario.Login</td>
+                <td>@usuario.Nome</td>
+                <td>@usuario.Email</td>
+                <td>@usuario.Telefone</td>
+                <td>
+                    @if (usuario.Perfis.Any())
+                    {
+                        <ul>
+                            @foreach (var perfil in usuario.Perfis)
+                            {
+                                <li>@perfil</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>Nenhum perfil associado</span>
+                    }
+                </td>
+                <td>
+                    <a href="@Url.Action("EditaUsuario", "Usuario", new { id = usuario.Id })"
+                        class="btn btn-warning btn-sm">Editar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

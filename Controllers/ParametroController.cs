@@ -44,7 +44,78 @@ public class ParametroController : Controller
             return Unauthorized(); // Bloqueia usuários que não são Admin
         }
 
-        return View();
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var grupoServico = _context.GRUPO_SERVICO.Find(id);
+        if (grupoServico == null)
+        {
+            return NotFound();
+        }
+
+        return View(grupoServico);
+    }
+
+    [Authorize, HttpPost]
+    public IActionResult SalvaGrupoServico(int id, ParametrosViewModel paramGrupoServico)
+    {
+        if (id != paramGrupoServico.Id)
+        {
+            return NotFound();
+        }
+
+        if (ModelState.IsValid)
+        {
+            try
+            {
+                var grupo = (from gs in _context.GRUPO_SERVICO
+                             where gs.Id == paramGrupoServico.Id
+                             select new Grupo
+                             {
+                                 Id = gs.IdGrupo,
+                                 Descricao = paramGrupoServico.GrupoDescricao,
+                                 Ativo = paramGrupoServico.GrupoAtivo
+                             }).AsNoTracking().ToList();
+
+                _context.Update(grupo);
+
+                var servico = (from gs in _context.GRUPO_SERVICO
+                               where gs.Id == paramGrupoServico.Id
+                               select new Servico
+                               {
+                                   Id = gs.IdServico,
+                                   Descricao = paramGrupoServico.ServicoDescricao,
+                                   Ativo = paramGrupoServico.ServicoAtivo
+                               }).AsNoTracking().ToList();
+
+                _context.Update(servico);
+                _context.SaveChanges();
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", "Erro ao salvar alterações: " + ex.Message);
+            }
+        }
+
+        return View(paramGrupoServico);
+    }
+
+    [Authorize, HttpPost, ValidateAntiForgeryToken]
+    public IActionResult AdicionaStatus(Status status)
+    {
+        if (ModelState.IsValid)
+        {
+            _context.STATUS.Add(status);
+            _context.SaveChanges();
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        return View(status);
     }
 
     [Authorize]
@@ -57,7 +128,32 @@ public class ParametroController : Controller
             return Unauthorized(); // Bloqueia usuários que não são Admin
         }
 
-        return View();
+        var status = _context.STATUS.Find(id);
+
+        if (status == null)
+        {
+            return NotFound();
+        }
+
+        return View(status);
+    }
+
+    // POST: Edit/{id}
+    [HttpPost, Authorize, ValidateAntiForgeryToken]
+    public IActionResult SalvaStatus(int id, Status status)
+    {
+        if (id != status.Id)
+        {
+            return NotFound();
+        }
+
+        if (ModelState.IsValid)
+        {
+            _context.Update(status);
+            _context.SaveChanges();
+            return RedirectToAction(nameof(Index));
+        }
+        return View(status);
     }
 
     [Authorize]
@@ -162,14 +258,8 @@ public class ParametroController : Controller
     {
         ViewBag.Grupos = new SelectList(_context.GRUPO.Where(g => g.Ativo), "Id", "Descricao");
         ViewBag.Servicos = new SelectList(_context.SERVICO.Where(s => s.Ativo), "Id", "Descricao");
-        
-        return View(); 
-    }
 
-    [Authorize]
-    public IActionResult AdicionarStatus()
-    {
-        return View(); 
+        return View();
     }
 
 }

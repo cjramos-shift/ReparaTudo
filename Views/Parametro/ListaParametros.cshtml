@@ -26,8 +26,9 @@
                     <tr>
                         <th>Grupo</th>
                         <th>Serviço</th>
-                        <th>Grupo Ativo</th>
-                        <th>Serviço Ativo</th>
+                        <th>Ativo</th>
+                        <th>Editar</th>
+                        @* <th>Serviço Ativo</th> *@
                     </tr>
                 </thead>
                 <tbody>
@@ -36,8 +37,12 @@
                         <tr>
                             <td>@item.GrupoDescricao</td>
                             <td>@item.ServicoDescricao</td>
-                            <td>@(item.GrupoAtivo ? "Ativo" : "Inativo")</td>
-                            <td>@(item.ServicoAtivo ? "Ativo" : "Inativo")</td>
+                            <td>@(item.GrupoAtivo & @item.ServicoAtivo ? "Ativo" : "Inativo")</td>
+                            <td>
+                                <a id="gruposervido_@item.Id" class="btn btn-orcamento" asp-controller="Parametro"
+                                    asp-action="EditaGrupoServico" asp-route-id="@item.Id">Editar</a>
+                            </td>
+                            @* <td>@(item.ServicoAtivo ? "Ativo" : "Inativo")</td> *@
                         </tr>
                     }
                 </tbody>
@@ -49,8 +54,7 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h4>Status</h4>
-            <button class="btn btn-primary"
-                onclick="window.location.href='@Url.Action("AdicionaStatus", "Parametro")'">
+            <button class="btn btn-primary" onclick="window.location.href='@Url.Action("AdicionaStatus", "Parametro")'">
                 Adicionar Status
             </button>
         </div>
@@ -60,6 +64,7 @@
                     <tr>
                         <th>Descrição</th>
                         <th>Ativo</th>
+                        <th>Editar</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -68,6 +73,10 @@
                         <tr>
                             <td>@status.Descricao</td>
                             <td>@(status.Ativo ? "Sim" : "Não")</td>
+                            <td>
+                                <a id="status_@status.Id" class="btn btn-orcamento" asp-controller="Parametro"
+                                    asp-action="EditaStatus" asp-route-id="@status.Id">Editar</a>
+                            </td>
                         </tr>
                     }
                 </tbody>
