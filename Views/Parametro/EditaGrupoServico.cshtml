@@ -7,7 +7,7 @@
 
 <h2>Editar Grupo e Serviço</h2>
 
-@using (Html.BeginForm("Parametro", "SalvaGrupoServico", FormMethod.Post))
+@using (Html.BeginForm("SalvaGrupoServico", "Parametro", FormMethod.Post))
 {
     @Html.HiddenFor(model => model.Id)
 
@@ -36,5 +36,5 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Salvar</button>
-    <a href="@Url.Action("Parametro", "ListaParametros")" class="btn btn-secondary">Voltar</a>
+    <a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
 }

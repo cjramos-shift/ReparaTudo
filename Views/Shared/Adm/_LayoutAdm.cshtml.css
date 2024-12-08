@@ -4,7 +4,7 @@
     align-items: center;
     background-color: white;
     padding: 10px 20px;
-    color: #002e63;
+    color: #0263d3;
 }
 
 .logo img {
@@ -39,3 +39,48 @@
     max-height: 30px;
     margin-right: 10px;
 }
+
+.text-bg-dark {
+    background-color: #343a40;
+}
+
+.text-white:hover {
+    color: #ffc107 !important;
+}
+
+/* Utilizado para deixar o tamanho fixo do menu lateral */
+.vh-100 {
+    height: 100vh;
+}
+
+.overflow-auto {
+    overflow-y: auto;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+/* Utilizado para deixar o tamanho fixo do menu lateral */
+
+/* Alerta com TempData */
+.alert-container {
+    top: 20px;
+    right: 20px;
+}
+
+.alert {
+    animation: fadeInOut 5s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    10%, 90% {
+        opacity: 1;
+    }
+}
+
+/* Alerta com TempData */

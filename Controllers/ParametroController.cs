@@ -22,7 +22,7 @@ public class ParametroController : Controller
     }
 
     [Authorize]
-    public IActionResult EditaParametro(int id)
+    public IActionResult AdicionaStatus()
     {
         var userProfile = User.FindFirst("Profile")?.Value;
 
@@ -50,12 +50,22 @@ public class ParametroController : Controller
         }
 
         var grupoServico = _context.GRUPO_SERVICO.Find(id);
-        if (grupoServico == null)
-        {
-            return NotFound();
-        }
 
-        return View(grupoServico);
+        if (grupoServico == null) return NotFound();
+
+        var grupo = _context.GRUPO.Find(grupoServico.IdGrupo);
+        var servico = _context.SERVICO.Find(grupoServico.IdServico);
+
+        var parametro = new ParametrosViewModel
+        {
+            Id = id,
+            ServicoDescricao = servico.Descricao,
+            ServicoAtivo = servico.Ativo,
+            GrupoDescricao = grupo.Descricao,
+            GrupoAtivo = grupo.Ativo
+        };
+
+        return View(parametro);
     }
 
     [Authorize, HttpPost]
@@ -70,30 +80,28 @@ public class ParametroController : Controller
         {
             try
             {
-                var grupo = (from gs in _context.GRUPO_SERVICO
-                             where gs.Id == paramGrupoServico.Id
-                             select new Grupo
-                             {
-                                 Id = gs.IdGrupo,
-                                 Descricao = paramGrupoServico.GrupoDescricao,
-                                 Ativo = paramGrupoServico.GrupoAtivo
-                             }).AsNoTracking().ToList();
+                var grupoServico = _context.GRUPO_SERVICO.Find(id);
+
+                if (grupoServico == null) return NotFound();
+
+                var grupo = new Grupo {
+                    Id = grupoServico.IdGrupo,
+                    Descricao = paramGrupoServico.GrupoDescricao,
+                    Ativo = paramGrupoServico.GrupoAtivo
+                };
 
                 _context.Update(grupo);
 
-                var servico = (from gs in _context.GRUPO_SERVICO
-                               where gs.Id == paramGrupoServico.Id
-                               select new Servico
-                               {
-                                   Id = gs.IdServico,
-                                   Descricao = paramGrupoServico.ServicoDescricao,
-                                   Ativo = paramGrupoServico.ServicoAtivo
-                               }).AsNoTracking().ToList();
+                var servico = new Servico {
+                    Id = grupoServico.IdServico,
+                    Descricao = paramGrupoServico.ServicoDescricao,
+                    Ativo = paramGrupoServico.ServicoAtivo
+                };
 
                 _context.Update(servico);
                 _context.SaveChanges();
 
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(ListaParametros));
             }
             catch (Exception ex)
             {
@@ -104,7 +112,7 @@ public class ParametroController : Controller
         return View(paramGrupoServico);
     }
 
-    [Authorize, HttpPost, ValidateAntiForgeryToken]
+    [Authorize, HttpPost]
     public IActionResult AdicionaStatus(Status status)
     {
         if (ModelState.IsValid)
@@ -112,7 +120,7 @@ public class ParametroController : Controller
             _context.STATUS.Add(status);
             _context.SaveChanges();
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(ListaParametros));
         }
 
         return View(status);
@@ -138,8 +146,7 @@ public class ParametroController : Controller
         return View(status);
     }
 
-    // POST: Edit/{id}
-    [HttpPost, Authorize, ValidateAntiForgeryToken]
+    [HttpPost, Authorize]
     public IActionResult SalvaStatus(int id, Status status)
     {
         if (id != status.Id)
@@ -151,7 +158,7 @@ public class ParametroController : Controller
         {
             _context.Update(status);
             _context.SaveChanges();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(ListaParametros));
         }
         return View(status);
     }
@@ -184,7 +191,7 @@ public class ParametroController : Controller
     {
         if (string.IsNullOrEmpty(descricaoGrupo))
         {
-            TempData["MensagemErro"] = "A descrição do grupo não pode estar vazia.";
+            TempData["ErrorMessage"] = "A descrição do grupo não pode estar vazia.";
         }
         else
         {
@@ -197,7 +204,7 @@ public class ParametroController : Controller
             _context.GRUPO.Add(novoGrupo);
             _context.SaveChanges();
 
-            TempData["MensagemSucesso"] = "Grupo cadastrado com sucesso.";
+            TempData["SuccessMessage"] = "Grupo cadastrado com sucesso.";
         }
 
         return RedirectToAction("AdicionaGrupoServico");
@@ -234,7 +241,7 @@ public class ParametroController : Controller
     {
         if (grupoId == 0 || servicoId == 0)
         {
-            TempData["MensagemErro"] = "Selecione um grupo e um serviço válidos.";
+            TempData["ErrorMessage"] = "Selecione um grupo e um serviço válidos.";
         }
         else
         {
@@ -247,7 +254,7 @@ public class ParametroController : Controller
             _context.GRUPO_SERVICO.Add(grupoServico);
             _context.SaveChanges();
 
-            TempData["MensagemSucesso"] = "Grupo e serviço associados com sucesso.";
+            TempData["SuccessMessage"] = "Grupo e serviço associados com sucesso.";
         }
 
         return RedirectToAction("AdicionaGrupoServico");

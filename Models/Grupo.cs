@@ -18,5 +18,5 @@ public class Grupo
     public bool Ativo { get; set; }
 
     [Column("DT_CRIACAO")]
-    public DateTime DataCriacao { get; set; } = DateTime.Now;
+    public DateTime DataCriacao { get; set; }
 }

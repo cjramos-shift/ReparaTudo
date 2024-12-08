@@ -83,9 +83,8 @@ public class UsuarioController : Controller
         return View(usuarioViewModel);
     }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Create(UsuarioViewModel usuarioViewModel)
+    [HttpPost, Authorize]
+    public IActionResult AdicionaUsuario(UsuarioViewModel usuarioViewModel)
     {
         if (ModelState.IsValid)
         {
@@ -108,7 +107,7 @@ public class UsuarioController : Controller
             }
 
             _context.SaveChanges();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(ListaUsuario));
         }
 
         ViewBag.Perfis = _context.PERFIL.ToList();
@@ -116,9 +115,8 @@ public class UsuarioController : Controller
     }
 
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Edit(int id, UsuarioViewModel usuarioViewModel)
+    [HttpPost, Authorize]
+    public IActionResult EditaUsuario(int id, UsuarioViewModel usuarioViewModel)
     {
         if (id != usuarioViewModel.Id) return NotFound();
 
@@ -131,8 +129,15 @@ public class UsuarioController : Controller
             usuario.Telefone = usuarioViewModel.Telefone;
             usuario.Email = usuarioViewModel.Email;
 
+            // Atualiza a senha apenas se uma nova for informada
+            if (!string.IsNullOrEmpty(usuarioViewModel.Senha))
+            {
+                usuario.Senha = BCrypt.Net.BCrypt.HashPassword(usuarioViewModel.Senha);
+            }
+
             _context.SaveChanges();
 
+            // Atualiza os perfis associados
             var existingPerfis = _context.USUARIO_PERFIL.Where(up => up.IdUsuario == id);
             _context.USUARIO_PERFIL.RemoveRange(existingPerfis);
 
@@ -142,7 +147,7 @@ public class UsuarioController : Controller
             }
 
             _context.SaveChanges();
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(ListaUsuario));
         }
 
         ViewBag.Perfis = _context.PERFIL.ToList();

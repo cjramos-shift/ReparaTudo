@@ -14,7 +14,7 @@ public class OcorrenciaHistorico
     public int Ocorrencia { get; set; }
 
     [Column("HISTORICO")]
-    public int Historico { get; set; }
+    public int? Historico { get; set; }
 
     [Column("ANEXO")]
     public int? Anexo { get; set; }

@@ -1,0 +1,115 @@
+@{
+    ViewBag.Title = "Contrato de Serviço";
+    Layout = "";
+}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        .signature-container {
+            margin-top: 20px;
+        }
+
+        #signaturePad {
+            border: 1px solid #000;
+            width: 100%;
+            height: 200px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Contrato de Serviço</h2>
+    <p>
+        Este contrato estabelece os termos para a realização do serviço de manutenção solicitado.
+        Ao assinar abaixo, você concorda com os termos e condições apresentados.
+    </p>
+
+    <div class="signature-container">
+        <canvas id="signaturePad"></canvas>
+    </div>
+
+    <div class="buttons">
+        <button id="clearBtn" class="btn btn-secondary">Limpar Assinatura</button>
+        <button id="savePdfBtn" class="btn btn-primary">Salvar PDF</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script>
+        // Inicializa o Signature Pad
+        const canvas = document.getElementById('signaturePad');
+        const signaturePad = new SignaturePad(canvas);
+
+        // Ajustar o tamanho do canvas
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+            canvas.getContext('2d').scale(ratio, ratio);
+            signaturePad.clear(); // Limpa a assinatura após o redimensionamento
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Botão para limpar assinatura
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            signaturePad.clear();
+        });
+
+        // Botão para salvar PDF
+        document.getElementById('savePdfBtn').addEventListener('click', async () => {
+            if (signaturePad.isEmpty()) {
+                alert('Por favor, adicione sua assinatura.');
+                return;
+            }
+
+            // Converte a assinatura em imagem Base64
+            const assinatura = signaturePad.toDataURL('image/png');
+
+            // Envia a assinatura para o servidor para gerar o PDF
+            const response = await fetch('/Adm/GerarPDF', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ assinatura: assinatura })
+            });
+
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'ContratoServico.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } else {
+                alert('Erro ao gerar o PDF.');
+            }
+        });
+    </script>
+</body>
+
+</html>

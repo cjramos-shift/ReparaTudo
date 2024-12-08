@@ -30,5 +30,5 @@ public class Anexo
 
     [Required]
     [Column("DT_CRIACAO")]
-    public DateTime DataCriacao { get; set; } = DateTime.Now;
+    public DateTime DataCriacao { get; set; }
 }

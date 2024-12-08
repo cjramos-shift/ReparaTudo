@@ -46,5 +46,16 @@
 
 <!-- Controles de Paginação -->
 <div class="pagination-container">
-    @Html.PagedListPager(Model, page => Url.Action("ListaClientes", new { page }))
+    @Html.PagedListPager(Model, page => Url.Action("ListaClientes", new { page }),
+    new PagedListRenderOptions
+    {
+        LiElementClasses = new[] { "page-item" }, 
+        PageClasses = new[] { "page-link" }, 
+        UlElementClasses = new[] { "pagination" }, 
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+        DisplayLinkToLastPage = PagedListDisplayMode.Never,
+        MaximumPageNumbersToDisplay = 5
+    })
 </div>

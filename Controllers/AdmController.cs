@@ -3,6 +3,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Security.Claims;
 using AspNetCoreGeneratedDocument;
+using DinkToPdf;
+using DinkToPdf.Contracts;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OAuth;
@@ -11,6 +13,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Routing.Tree;
 using Microsoft.EntityFrameworkCore;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
 using ReparaTudo.Models;
 using X.PagedList;
 using X.PagedList.Extensions;
@@ -20,10 +24,12 @@ namespace ReparaTudo.Controllers;
 public class AdmController : Controller
 {
     private ApplicationDbContext _context;
+    private readonly IConverter _converter;
 
-    public AdmController(ApplicationDbContext context)
+    public AdmController(ApplicationDbContext context, IConverter converter)
     {
         _context = context;
+        _converter = converter;
     }
 
     [Authorize]
@@ -276,11 +282,14 @@ public class AdmController : Controller
 
                     _context.SaveChanges();
                 }
-
+                
+                TempData["SuccessMessage"] = "Ocorrência salva com sucesso!";
+                
                 return Json(new { success = true, message = "Ocorrência salva com sucesso!" });
             }
             catch (Exception ex)
             {
+                TempData["ErrorMessage"] = "O sistema não conseguiu atualizar as informações.";
                 var erro = new Log
                 {
                     Codigo = "500",
@@ -296,10 +305,93 @@ public class AdmController : Controller
         }
         else
         {
-
+            TempData["ErrorMessage"] = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.";
             ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
             return Json(new { success = false, message = "Campos preenchidos de forma incorreta." });
         }
+    }
+
+    public IActionResult Contrato()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult GerarPDF(Contrato contrato)
+    {
+        if (contrato == null || string.IsNullOrEmpty(contrato.Assinatura))
+        {
+            return BadRequest("Assinatura inválida.");
+        }
+
+        var pdfBytes = QuestPDF.Fluent.Document.Create(container =>
+        {
+            container.Page(page =>
+            {
+                page.Size(PageSizes.A4);
+                page.Margin(72); // 1 inch = 72 points; ajuste conforme necessário
+                page.Content().Column(column =>
+                {
+                    column.Item().Text("Contrato de Serviço").FontSize(20).Bold();
+                    column.Item().Text("Este contrato estabelece os termos para a realização de serviços.");
+                    column.Item().Text("Assinatura do Cliente:").FontSize(14).Bold();
+
+                    // Adiciona a assinatura como imagem
+                    var assinaturaBytes = Convert.FromBase64String(contrato.Assinatura.Replace("data:image/png;base64,", ""));
+                    column.Item().Image(assinaturaBytes).FitWidth();
+                });
+            });
+        }).GeneratePdf();
+
+        // Retorna o arquivo PDF para download
+        return File(pdfBytes, "application/pdf", "ContratoServico.pdf");
+    }
+
+    [HttpPost]
+    public IActionResult GerarPDF2([FromBody] Contrato contrato)
+    {
+        if (contrato == null || string.IsNullOrEmpty(contrato.Assinatura))
+        {
+            return BadRequest("Assinatura inválida.");
+        }
+
+        // HTML do contrato com a assinatura
+        var html = $@"
+            <html>
+            <head>
+                <style>
+                    body {{ font-family: Arial, sans-serif; margin: 20px; }}
+                    .signature {{ border: 1px solid #000; width: 300px; height: 100px; }}
+                </style>
+            </head>
+            <body>
+                <h2>Contrato de Serviço</h2>
+                <p>
+                    Este contrato estabelece os termos para a realização do serviço de manutenção solicitado.
+                    Ao assinar abaixo, você concorda com os termos e condições apresentados.
+                </p>
+                <h3>Assinatura do Cliente</h3>
+                <img src='{contrato.Assinatura}' alt='Assinatura' class='signature' />
+            </body>
+            </html>";
+
+        var pdf = new HtmlToPdfDocument
+        {
+            GlobalSettings = new GlobalSettings
+            {
+                ColorMode = ColorMode.Color,
+                Orientation = Orientation.Portrait,
+                PaperSize = PaperKind.A4,
+                Margins = new MarginSettings { Top = 10, Bottom = 10 }
+            },
+            Objects = { new ObjectSettings { HtmlContent = html } }
+        };
+
+        // Gerar o PDF
+        var pdfBytes = _converter.Convert(pdf);
+
+        // Retornar o PDF para o cliente
+        return File(pdfBytes, "application/pdf", "ContratoServico.pdf");
     }
 
     [HttpPost]
@@ -311,6 +403,7 @@ public class AdmController : Controller
 
             if (usuario == null)
             {
+                TempData["ErrorMessage"] = "Credenciais inválidas!";
                 ModelState.AddModelError(string.Empty, "Credenciais inválidas");
                 return View(model);
             }
@@ -319,6 +412,7 @@ public class AdmController : Controller
 
             if (!senhaValida)
             {
+                TempData["ErrorMessage"] = "Credenciais inválidas!";
                 ModelState.AddModelError(string.Empty, "Credenciais inválidas");
                 return View(model);
             }
@@ -327,6 +421,7 @@ public class AdmController : Controller
 
             if (usuarioPerfil == null)
             {
+                TempData["ErrorMessage"] = "Usuário contém erros no cadastro!";
                 ModelState.AddModelError(string.Empty, "Usuário contém erros no cadastro!");
                 return View(model);
             }

@@ -13,6 +13,7 @@ public class Status
 
     [MaxLength(50)]
     [Column("DESCRICAO")]
+    [Required(ErrorMessage = "Campo obrigatório.")]
     public string Descricao { get; set; }
 
     [Column("ATIVO")]

@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const result = await response.json(); // Assumindo que o controller retorna JSON
                 if (result.success) {
                     alert(result.message); // Substitua por um toast ou mensagem visual
-                    location.reload();  // Isso recarrega a página inteira
+                    location.reload();  // Recarrega a página inteira
                 } else {
                     alert("Erro ao salvar a ocorrência: " + result.message);
                 }
@@ -43,16 +43,17 @@ document.getElementById("btnSalvaAnexo").addEventListener("click", function () {
     const formData = new FormData();
 
     formData.append("ocorrenciaId", ocorrenciaId); // Adiciona o ID
-    
+
     for (let i = 0; i < files.length; i++) {
         formData.append("files", files[i]);
     }
 
-    fetch("/Adm/UploadAnexos", {
+    fetch("/File/Upload", {
         method: "POST",
         body: formData
     }).then(response => {
         if (response.ok) {
+            location.reload();
             return response.json();
         } else {
             throw new Error("Erro ao enviar arquivos.");

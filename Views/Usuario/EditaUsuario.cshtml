@@ -1,12 +1,13 @@
 @model UsuarioViewModel
 
 @{
+    Layout = "~/Views/Shared/Adm/_LayoutAdm.cshtml";
     ViewBag.Title = "Editar Usuário";
 }
 
 <h2>Editar Usuário</h2>
 
-@using (Html.BeginForm("Edit", "Usuario", FormMethod.Post))
+@using (Html.BeginForm("EditaUsuario", "Usuario", FormMethod.Post))
 {
     @Html.HiddenFor(model => model.Id)
 
@@ -14,6 +15,12 @@
         @Html.LabelFor(model => model.Login, "Login")
         @Html.TextBoxFor(model => model.Login, new { @class = "form-control", @readonly = "readonly" })
         @Html.ValidationMessageFor(model => model.Login, "", new { @class = "text-danger" })
+    </div>
+
+     <div class="form-group">
+        @Html.LabelFor(model => model.Senha, "Senha")
+        @Html.PasswordFor(model => model.Senha, new { @class = "form-control", placeholder = "Deixe vazio para não alterar" })
+        @Html.ValidationMessageFor(model => model.Senha, "", new { @class = "text-danger" })
     </div>
 
     <div class="form-group">
@@ -41,5 +48,5 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Salvar</button>
-    <a href="@Url.Action("Index", "Usuario")" class="btn btn-secondary">Voltar</a>
+    <a href="@Url.Action("ListaUsuario", "Usuario")" class="btn btn-secondary">Voltar</a>
 }

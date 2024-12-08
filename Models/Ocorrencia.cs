@@ -23,5 +23,5 @@ public class Ocorrencia
     public int? IdEnderecoCliente { get; set; }
 
     [Column("DT_CRIACAO")]
-    public DateTime DataCriacao { get; set; } = DateTime.Now;
+    public DateTime DataCriacao { get; set; }
 }

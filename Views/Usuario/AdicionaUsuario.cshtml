@@ -7,7 +7,7 @@
 
 <h2>Criar Usuário</h2>
 
-@using (Html.BeginForm("Create", "Usuario", FormMethod.Post))
+@using (Html.BeginForm("AdicionaUsuario", "Usuario", FormMethod.Post))
 {
     <div class="form-group">
         @Html.LabelFor(model => model.Login, "Login")
@@ -46,5 +46,5 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Salvar</button>
-    <a href="@Url.Action("Index", "Usuario")" class="btn btn-secondary">Voltar</a>
+    <a href="@Url.Action("ListaUsuario", "Usuario")" class="btn btn-secondary">Voltar</a>
 }

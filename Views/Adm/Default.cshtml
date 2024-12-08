@@ -9,16 +9,16 @@
 @model IPagedList<OcorrenciaViewModel>
 
 <div class="container-fluid mt-4">
-    <h2>Lista de Ocorrências</h2>
-    <table class="table table-striped">
-        <thead>
+    <h2 class="mb-3">Lista de Ocorrências</h2>
+    <table class="table table-hover">
+        <thead class="table-dark">
             <tr>
-                <th>Número</th>
-                <th>Cliente</th>
-                <th>Status</th>
-                <th>Responsável</th>
-                <th>Descrição da ocorrência</th>
-                <th>Data de abertura</th>
+                <th scope="col">Número</th>
+                <th scope="col">Cliente</th>
+                <th scope="col">Status</th>
+                <th scope="col">Responsável</th>
+                <th scope="col">Descrição da ocorrência</th>
+                <th scope="col">Data de abertura</th>
             </tr>
         </thead>
         <tbody>
@@ -41,6 +41,22 @@
 </div>
 
 <!-- Controles de Paginação -->
-<div class="pagination-container">
+@* <div class="pagination-container">
     @Html.PagedListPager(Model, page => Url.Action("Default", new { page }))
+</div> *@
+
+<!-- Controles de Paginação -->
+<div class="my-2 pagination-container">
+    @Html.PagedListPager(Model, page => Url.Action("Default", new { page }),
+    new PagedListRenderOptions
+    {
+        LiElementClasses = new[] { "page-item" }, 
+        PageClasses = new[] { "page-link" }, 
+        UlElementClasses = new[] { "pagination" }, 
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+        DisplayLinkToLastPage = PagedListDisplayMode.Never,
+        MaximumPageNumbersToDisplay = 5
+    })
 </div>

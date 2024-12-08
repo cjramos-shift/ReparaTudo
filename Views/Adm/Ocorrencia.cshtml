@@ -5,6 +5,8 @@
 
 @model OcorrenciaViewModel
 
+<a href="@Url.Action("Default", "Adm")" class="btn btn-secondary">Voltar</a>
+
 @using (Html.BeginForm("SalvaOcorrencia", "Adm", FormMethod.Post, new { id = "ocorrenciaForm", @class = "container mt-4" }))
 {
     <h2>Ocorrência #@Model.IdOcorrencia</h2>
@@ -172,7 +174,7 @@
                             @foreach (var anexo in ViewBag.Anexos)
                             {
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <a href="@Url.Action("Index", "File", new { filePath = anexo.Diretorio })" target="_blank">
+                                    <a href="@Url.Action("Download", "File", new { fileName = anexo.NomeArquivo })" target="_blank">
                                         @anexo.NomeArquivo
                                     </a>
 
@@ -207,9 +209,13 @@
         </div>
     </div>
 
-    <div class="my-4 row">
-        <div class="col align-self-end">
-            <button type="submit" class="btn btn-primary">Salvar informações</button>
+
+    <div class="container py-3">
+        <div class="row">
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-primary me-2">Salvar informações</button>
+                <a href="@Url.Action("Contrato", "Adm")" id="btnGeraContrato" class="btn btn-secondary" target="_blank">Gerar Contrato</a>
+            </div>
         </div>
     </div>
 }

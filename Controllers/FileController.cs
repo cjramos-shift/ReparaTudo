@@ -1,3 +1,6 @@
+using DinkToPdf;
+using DinkToPdf.Contracts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Minio;
 using Minio.ApiEndpoints;
@@ -9,16 +12,18 @@ public class FileController : Controller
 {
     private readonly ILogger<FileController> _logger;
     private readonly IMinioClient _minioClient;
+
+
     private readonly string _baseDirectory;
     private ApplicationDbContext _context;
 
-    public FileController(ApplicationDbContext context, ILogger<FileController> logger, IMinioClient minioClient)
+    public FileController(ApplicationDbContext context, ILogger<FileController> logger)
     {
         _logger = logger;
-        _minioClient = minioClient;
         _context = context;
+
         // Define o diretório base e garante que ele existe
-        _baseDirectory = "\\home\\cjramos\\snap\\arquivos\\teste\\reparatp\\";
+        _baseDirectory = _context.PARAMETRO.Find("Dir_Anexo").Valor;
 
         if (!Directory.Exists(_baseDirectory))
         {
@@ -26,7 +31,7 @@ public class FileController : Controller
         }
     }
 
-    public async Task<IActionResult> Index(string filePath)
+    public async Task<IActionResult> DownloadMinIO(string filePath)
     {
 
         if (ModelState.IsValid)
@@ -92,10 +97,8 @@ public class FileController : Controller
         return View("Error");
     }
 
-    // Realiza o upload de um arquivo a partir de um Stream
-
     // Action para realizar o download de um arquivo
-    [HttpGet]
+    [HttpGet, Authorize]
     public async Task<IActionResult> Download(string fileName)
     {
         try
@@ -124,8 +127,8 @@ public class FileController : Controller
         }
     }
 
-    [HttpPost]
-    public async Task<IActionResult> Upload(int ocorrenciaId, int historicoId, List<IFormFile> files)
+    [HttpPost, Authorize]
+    public async Task<IActionResult> Upload(int ocorrenciaId, List<IFormFile> files)
     {
         if (files == null || files.Count == 0)
         {
@@ -161,7 +164,8 @@ public class FileController : Controller
                 {
                     Nome = file.FileName,
                     Diretorio = filePath,
-                    Extensao = Path.GetExtension(file.FileName)
+                    Extensao = Path.GetExtension(file.FileName),
+                    DataCriacao = DateTime.Now
                 };
 
                 _context.ANEXO.Add(anexo);
@@ -172,7 +176,6 @@ public class FileController : Controller
                 var ocorrenciaHistorico = new OcorrenciaHistorico
                 {
                     Ocorrencia = ocorrenciaId,
-                    Historico = historicoId,
                     Anexo = anexo.Id
                 };
 

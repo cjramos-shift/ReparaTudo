@@ -21,5 +21,5 @@ public class Historico
     public string? Descricao { get; set; }
 
     [Column("DT_CRIACAO")]
-    public DateTime DataCriacao { get; set; } = DateTime.Now;
+    public DateTime DataCriacao { get; set; }
 }

@@ -3,7 +3,9 @@
     ViewBag.Title = "Grupo e Serviço";
 }
 
-<div class="container-fluid mt-4">
+<a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
+
+<div class="container mt-4">
     <h2>Grupo e Serviço</h2>
 
     @if (TempData["MensagemSucesso"] != null)
@@ -75,8 +77,12 @@
                 </div>
             </div>
 
-            <div class="mt-3">
-                <button type="submit" class="btn btn-primary">Salvar Associação</button>
+            <div class="container py-3">
+                <div class="row">
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-primary">Salvar informações</button>
+                    </div>
+                </div>
             </div>
         </form>
     </div>

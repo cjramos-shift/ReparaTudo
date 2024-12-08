@@ -14,51 +14,142 @@
 </head>
 
 <body>
-    <header>
-        <div class="navbar">
-            <div class="logo">
-                <img src="@Url.Content("~/images/icon/Logo.png")" alt="Repara Tudo - Serviços e Reparos" />
+    <nav class="navbar navbar-dark bg-dark d-md-none">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("Default","Adm")">
+                <img src="@Url.Content("~/images/icon/Logo.png")" alt="Repara Tudo" style="max-height: 50px;" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="offcanvas offcanvas-start bg-dark" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title text-white" id="offcanvasNavbarLabel">Menu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a asp-area="" asp-controller="Adm" asp-action="Default" class="nav-link text-white">
+                                Ordem de Serviço
+                            </a>
+                        </li>
+                        @if (User.FindFirst("Profile")?.Value == "Adm")
+                        {
+                            <li class="nav-item">
+                                <a asp-area="" asp-controller="Parametro" asp-action="ListaParametros"
+                                    class="nav-link text-white">
+                                    Parâmetros
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-area="" asp-controller="Adm" asp-action="ListaClientes" class="nav-link text-white">
+                                    Cliente
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a asp-area="" asp-controller="Usuario" asp-action="ListaUsuario"
+                                    class="nav-link text-white">
+                                    Usuário
+                                </a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <p class="text-white mt-3 mb-1">Bem-vindo, @User.FindFirst("FullName")?.Value</p>
+                            <p class="text-white">Perfil: @User.FindFirst("Profile")?.Value</p>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <nav class="menu">
-                <ul>
-                    <li>
-                        <a asp-area="" asp-controller="Adm" asp-action="Default">Ordem de serviço</a>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-0 d-flex vh-100">
+        <!-- Sidebar para desktop -->
+        <div class="col-auto col-md-2 col-lg-2 px-sm-2 px-0 bg-dark d-none d-md-block">
+            <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+                <a href="@Url.Action("Default","Adm")"
+                    class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-center text-white text-decoration-none">
+                    <img src="@Url.Content("~/images/icon/Logo.png")" alt="Repara Tudo" class="img-fluid"
+                        style="max-width: 100px;" />
+                </a>
+                <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
+                    <li class="nav-item">
+                        <a asp-area="" asp-controller="Adm" asp-action="Default" class="nav-link text-white">
+                            Ordem de Serviço
+                        </a>
                     </li>
                     @if (User.FindFirst("Profile")?.Value == "Adm")
                     {
-                        <li>
-                            <a asp-area="" asp-controller="Parametro" asp-action="ListaParametros">Parâmetros</a>
+                        <li class="nav-item">
+                            <a asp-area="" asp-controller="Parametro" asp-action="ListaParametros"
+                                class="nav-link text-white">
+                                Parâmetros
+                            </a>
                         </li>
-                        <li>
-                            <a asp-area="" asp-controller="Adm" asp-action="ListaClientes">Cliente</a>
+                        <li class="nav-item">
+                            <a asp-area="" asp-controller="Adm" asp-action="ListaClientes" class="nav-link text-white">
+                                Cliente
+                            </a>
                         </li>
-                        <li>
-                            <a asp-area="" asp-controller="Adm" asp-action="ListaUsuario">Usuário</a>
+                        <li class="nav-item">
+                            <a asp-area="" asp-controller="Usuario" asp-action="ListaUsuario" class="nav-link text-white">
+                                Usuário
+                            </a>
                         </li>
                     }
                 </ul>
-            </nav>
-            @* <div class="user-info">
-                <img src="@Url.Content("~/images/icon/user.png")" alt="Usuário" class="user-icon" />
-            </div> *@
-            <div>
-                <p>Bem-vindo, @User.FindFirst("FullName")?.Value</p>
-                <p>Perfil: @User.FindFirst("Profile")?.Value</p>
+                <hr>
+                <div class="dropdown pb-4">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                        id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="d-none d-sm-inline mx-1">Bem-vindo, @User.FindFirst("FullName")?.Value</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+                        <li><a class="dropdown-item" href="#">Perfil: @User.FindFirst("Profile")?.Value</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="@Url.Action("Logout", "Adm")">Sair</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
-    </header>
 
-    <main role="main" class="container-fluid w-100">
-        @RenderBody()
-    </main>
+        <!-- Conteúdo principal -->
+        <div class="col d-flex flex-column overflow-auto">
+            <main class="p-4 flex-grow-1">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
 
-    <footer>
-        <p>&copy; 2024 - Repara Tudo</p>
-    </footer>
+    <!-- Container de Alertas -->
+    <div class="alert-container position-fixed top-0 end-0 p-3" style="z-index: 1050; max-width: 400px; width: 100%;">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/jquery/dist/jquery.mask.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/_LayoutAdm.js"></script>
     @RenderSection("Scripts", required: false)
 </body>
 
