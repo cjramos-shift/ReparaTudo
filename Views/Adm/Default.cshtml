@@ -10,34 +10,36 @@
 
 <div class="container-fluid mt-4">
     <h2 class="mb-3">Lista de Ocorrências</h2>
-    <table class="table table-hover">
-        <thead class="table-dark">
-            <tr>
-                <th scope="col">Número</th>
-                <th scope="col">Cliente</th>
-                <th scope="col">Status</th>
-                <th scope="col">Responsável</th>
-                <th scope="col">Descrição da ocorrência</th>
-                <th scope="col">Data de abertura</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
                 <tr>
-                    <td>
-                        <a id="ocorrencia_@item.IdOcorrencia" class="btn btn-orcamento" asp-controller="Adm"
-                            asp-action="Ocorrencia" asp-route-id="@item.IdOcorrencia">@item.IdOcorrencia</a>
-                    </td>
-                    <td>@item.Cliente</td>
-                    <td>@item.Status</td>
-                    <td>@item.Responsavel</td>
-                    <td>@item.HistoricoDescricao</td>
-                    <td>@item.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    <th scope="col">Número</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Responsável</th>
+                    <th scope="col">Descrição da ocorrência</th>
+                    <th scope="col">Data de abertura</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <a id="ocorrencia_@item.IdOcorrencia" class="btn btn-orcamento" asp-controller="Adm"
+                                asp-action="Ocorrencia" asp-route-id="@item.IdOcorrencia">@item.IdOcorrencia</a>
+                        </td>
+                        <td>@item.Cliente</td>
+                        <td>@item.Status</td>
+                        <td>@item.Responsavel</td>
+                        <td>@item.HistoricoDescricao</td>
+                        <td>@item.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <!-- Controles de Paginação -->
@@ -48,11 +50,11 @@
 <!-- Controles de Paginação -->
 <div class="my-2 pagination-container">
     @Html.PagedListPager(Model, page => Url.Action("Default", new { page }),
-    new PagedListRenderOptions
+            new PagedListRenderOptions
     {
-        LiElementClasses = new[] { "page-item" }, 
-        PageClasses = new[] { "page-link" }, 
-        UlElementClasses = new[] { "pagination" }, 
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" },
+        UlElementClasses = new[] { "pagination" },
         DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
         DisplayLinkToNextPage = PagedListDisplayMode.Always,
         DisplayLinkToFirstPage = PagedListDisplayMode.Never,

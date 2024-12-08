@@ -15,16 +15,16 @@
     <div class="card mb-4">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h4>Grupos e Serviços</h4>
-            <button class="btn btn-primary"
+            <button class="btn btn-orcamento"
                 onclick="window.location.href='@Url.Action("AdicionaGrupoServico", "Parametro")'">
                 Adicionar Grupo/Serviço
             </button>
         </div>
         <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
+            <table class="table table-hover">
+                <thead class="table-dark">
                     <tr>
-                        <th>Editar</th>
+                        <th></th>
                         <th>Grupo</th>
                         <th>Serviço</th>
                         <th>Ativo</th>
@@ -54,15 +54,16 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h4>Status</h4>
-            <button class="btn btn-primary" onclick="window.location.href='@Url.Action("AdicionaStatus", "Parametro")'">
+            <button class="btn btn-orcamento"
+                onclick="window.location.href='@Url.Action("AdicionaStatus", "Parametro")'">
                 Adicionar Status
             </button>
         </div>
-        <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
+        <div class="card-body table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
                     <tr>
-                        <th>Editar</th>
+                        <th></th>
                         <th>Descrição</th>
                         <th>Ativo</th>
                     </tr>

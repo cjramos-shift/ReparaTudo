@@ -10,48 +10,53 @@
 
 <div class="container-fluid mt-4">
     <h2>Lista de Clientes</h2>
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th></th>
-                <th>Nome</th>
-                <th>CPF</th>
-                <th>Telefone</th>
-                <th>Celular</th>
-                <th>Email</th>
-                <th>Status</th>
-                <th>Data Criação</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var cliente in Model)
-            {
+
+    <div class="table-responsive">
+
+
+        <table class="table table-hover">
+            <thead class="table-dark">
                 <tr>
-                    <td>
-                        <a id="cliente_@cliente.ClienteId" class="btn btn-orcamento" asp-controller="Adm"
-                            asp-action="Cliente" asp-route-id="@cliente.ClienteId">Editar</a>
-                    </td>
-                    <td>@cliente.Nome</td>
-                    <td>@cliente.Cpf</td>
-                    <td>@cliente.Telefone</td>
-                    <td>@cliente.Celular</td>
-                    <td>@cliente.Email</td>
-                    <td>@(cliente.Ativo ? "Ativo" : "Inativo")</td>
-                    <td>@cliente.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    <th></th>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Telefone</th>
+                    <th>Celular</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Data Criação</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var cliente in Model)
+                {
+                    <tr>
+                        <td>
+                            <a id="cliente_@cliente.ClienteId" class="btn btn-orcamento" asp-controller="Adm"
+                                asp-action="Cliente" asp-route-id="@cliente.ClienteId">Editar</a>
+                        </td>
+                        <td>@cliente.Nome</td>
+                        <td>@cliente.Cpf</td>
+                        <td>@cliente.Telefone</td>
+                        <td>@cliente.Celular</td>
+                        <td>@cliente.Email</td>
+                        <td>@(cliente.Ativo ? "Ativo" : "Inativo")</td>
+                        <td>@cliente.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <!-- Controles de Paginação -->
 <div class="pagination-container">
     @Html.PagedListPager(Model, page => Url.Action("ListaClientes", new { page }),
-    new PagedListRenderOptions
+            new PagedListRenderOptions
     {
-        LiElementClasses = new[] { "page-item" }, 
-        PageClasses = new[] { "page-link" }, 
-        UlElementClasses = new[] { "pagination" }, 
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" },
+        UlElementClasses = new[] { "pagination" },
         DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
         DisplayLinkToNextPage = PagedListDisplayMode.Always,
         DisplayLinkToFirstPage = PagedListDisplayMode.Never,

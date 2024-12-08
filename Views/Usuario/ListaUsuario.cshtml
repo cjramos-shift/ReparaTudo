@@ -8,50 +8,58 @@
     ViewBag.Title = "Usuários";
 }
 
-
-<h2>Usuários</h2>
-
-<a href="@Url.Action("AdicionaUsuario", "Usuario")" class="btn btn-primary mb-3">Criar Novo Usuário</a>
-
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Login</th>
-            <th>Nome</th>
-            <th>Email</th>
-            <th>Telefone</th>
-            <th>Perfis</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var usuario in Model)
-        {
-            <tr>
-                <td>@usuario.Login</td>
-                <td>@usuario.Nome</td>
-                <td>@usuario.Email</td>
-                <td>@usuario.Telefone</td>
-                <td>
-                    @if (usuario.Perfis.Any())
-                    {
-                        <ul>
-                            @foreach (var perfil in usuario.Perfis)
+<div class="container-fluid mt-4">
+    <h2>Lista de Usuários</h2>
+    <div class="container-fluid py-2">
+        <div class="row">
+            <div class="col-12 text-end">
+                <a href="@Url.Action("AdicionaUsuario", "Usuario")" class="btn btn-orcamento mb-3">Criar Novo
+                    Usuário</a>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th></th>
+                    <th>Login</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Perfis</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td>
+                            <a href="@Url.Action("EditaUsuario", "Usuario", new { id = usuario.Id })"
+                                class="btn btn-orcamento">Editar</a>
+                        </td>
+                        <td>@usuario.Login</td>
+                        <td>@usuario.Nome</td>
+                        <td>@usuario.Email</td>
+                        <td>@usuario.Telefone</td>
+                        <td>
+                            @if (usuario.Perfis.Any())
                             {
-                                <li>@perfil</li>
+                                <ul>
+                                    @foreach (var perfil in usuario.Perfis)
+                                    {
+                                        <li>@perfil</li>
+                                    }
+                                </ul>
                             }
-                        </ul>
-                    }
-                    else
-                    {
-                        <span>Nenhum perfil associado</span>
-                    }
-                </td>
-                <td>
-                    <a href="@Url.Action("EditaUsuario", "Usuario", new { id = usuario.Id })"
-                        class="btn btn-warning btn-sm">Editar</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                            else
+                            {
+                                <span>Nenhum perfil associado</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

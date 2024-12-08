@@ -65,6 +65,25 @@
         </main>
     </div>
 
+    <!-- Container de Alertas -->
+    <div class="alert-container position-fixed top-0 end-0 p-3" style="z-index: 1050; max-width: 400px; width: 100%;">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
     <footer class="pt-3 bg-cinza-claro footer text-muted bg-white border border-grey">
         <div class="container">
             <div class="row">
