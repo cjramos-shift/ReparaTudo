@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using DinkToPdf;
+using DinkToPdf.Contracts;
 // using Minio;
 using ReparaTudo;
 
@@ -46,6 +48,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 //           .WithCredentials(accessKey, secretKey)
 //           .WithSSL(false)
 //           .Build());
+
+builder.Services.AddSingleton<IConverter, SynchronizedConverter>(
+    provider => new SynchronizedConverter(new PdfTools())
+);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
