@@ -71,7 +71,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Desabilitado HTTPS para que o NGINX consiga administrar essa parte
+// app.UseHttpsRedirection();
+// Habilida o middleware para que o NGINX use o proxy reverso
+app.UseForwardedHeaders();
 app.UseStaticFiles();
 
 app.UseRouting();
