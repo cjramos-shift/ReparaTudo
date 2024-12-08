@@ -5,24 +5,33 @@
     ViewBag.Title = "Editar Status";
 }
 
-<h2>Editar Status</h2>
+<a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
 
-@using (Html.BeginForm("SalvaStatus", "Parametro", FormMethod.Post))
-{
-    @Html.HiddenFor(model => model.Id)
+<div class="container mt-4">
+    <h2>Editar Status</h2>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.Descricao, "Descrição")
-        @Html.TextBoxFor(model => model.Descricao, new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.Descricao, "", new { @class = "text-danger" })
-    </div>
+    @using (Html.BeginForm("SalvaStatus", "Parametro", FormMethod.Post))
+    {
+        @Html.HiddenFor(model => model.Id)
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.Ativo, "Ativo")
-        @Html.CheckBoxFor(model => model.Ativo, new { @class = "form-check-input" })
-        @Html.ValidationMessageFor(model => model.Ativo, "", new { @class = "text-danger" })
-    </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Descricao, "Descrição")
+            @Html.TextBoxFor(model => model.Descricao, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Descricao, "", new { @class = "text-danger" })
+        </div>
 
-    <button type="submit" class="btn btn-orcamento">Salvar</button>
-    <a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
-}
+        <div class="form-group">
+            @Html.LabelFor(model => model.Ativo, "Ativo")
+            @Html.CheckBoxFor(model => model.Ativo, new { @class = "form-check-input" })
+            @Html.ValidationMessageFor(model => model.Ativo, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="container py-3">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-orcamento">Salvar</button>
+                </div>
+            </div>
+        </div>
+    }
+</div>

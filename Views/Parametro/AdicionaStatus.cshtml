@@ -5,10 +5,12 @@
     ViewBag.Title = "Novo Status";
 }
 
-<h2>Novo Status</h2>
+<a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
 
-@using (Html.BeginForm("AdicionaStatus", "Parametro", FormMethod.Post))
+@using (Html.BeginForm("AdicionaStatus", "Parametro", FormMethod.Post, new { @class = "container mt-4" }))
 {
+    <h2>Novo Status</h2>
+
     <div class="form-group">
         @Html.LabelFor(model => model.Descricao, "Descrição")
         @Html.TextBoxFor(model => model.Descricao, new { @class = "form-control" })
@@ -20,7 +22,12 @@
         @Html.CheckBoxFor(model => model.Ativo, new { @class = "form-check-input" })
         @Html.ValidationMessageFor(model => model.Ativo, "", new { @class = "text-danger" })
     </div>
-
-    <button type="submit" class="btn btn-orcamento">Salvar</button>
-    <a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
+    
+    <div class="container py-3">
+        <div class="row">
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-orcamento">Salvar</button>
+            </div>
+        </div>
+    </div>   
 }

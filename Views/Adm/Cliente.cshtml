@@ -4,6 +4,8 @@
 }
 @model ReparaTudo.V_EnderecoCliente
 
+<a href="@Url.Action("ListaClientes", "Adm")" class="btn btn-secondary">Voltar</a>
+
 <div class="container mt-4">
     <h2>Detalhes do Cliente</h2>
     <form id="formCliente" asp-controller="Adm" asp-action="AtualizaCliente" method="post" class="container mt-4">
@@ -85,15 +87,14 @@
             </div>
         </div>
 
-        <div class="row mt-3">
-            <div class="col-md-12">
-                <button type="submit" class="btn btn-success">Salvar Alterações</button>
-            </div>
-            <div class="align-self-end">
-                <a href="@Url.Action("ListaClientes", "Adm")" class="btn btn-secondary">Voltar</a>
+        <div class="container py-3">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-orcamento">Salvar Alterações</button>
+                </div>
             </div>
         </div>
     </form>
 </div>
 
-<script src="~/js/cliente.js" asp-append-version="true"></script>
+@* <script src="~/js/cliente.js" asp-append-version="true"></script> *@

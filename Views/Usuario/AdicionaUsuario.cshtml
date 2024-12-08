@@ -5,10 +5,12 @@
     ViewBag.Title = "Criar Usuário";
 }
 
-<h2>Criar Usuário</h2>
+<a href="@Url.Action("ListaUsuario", "Usuario")" class="btn btn-secondary">Voltar</a>
 
-@using (Html.BeginForm("AdicionaUsuario", "Usuario", FormMethod.Post))
+@using (Html.BeginForm("AdicionaUsuario", "Usuario", FormMethod.Post, new { @class = "container mt-4" }))
 {
+    <h2>Criar Usuário</h2>
+    
     <div class="form-group">
         @Html.LabelFor(model => model.Login, "Login")
         @Html.TextBoxFor(model => model.Login, new { @class = "form-control" })
@@ -45,6 +47,11 @@
         @Html.ValidationMessageFor(model => model.SelectedPerfilIds, "", new { @class = "text-danger" })
     </div>
 
-    <button type="submit" class="btn btn-orcamento">Salvar</button>
-    <a href="@Url.Action("ListaUsuario", "Usuario")" class="btn btn-secondary">Voltar</a>
+    <div class="container py-3">
+        <div class="row">
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-orcamento">Salvar</button>
+            </div>
+        </div>
+    </div>
 }

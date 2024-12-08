@@ -17,7 +17,7 @@
     <nav class="navbar navbar-dark bg-dark d-md-none">
         <div class="container-fluid">
             <a class="navbar-brand" href="@Url.Action("Default","Adm")">
-                <img src="@Url.Content("~/images/icon/Logo.png")" alt="Repara Tudo" style="max-height: 50px;" />
+                <img src="@Url.Content("~/images/icon/ReparaTudo.png")" alt="Repara Tudo" style="max-height: 90px;" />
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
                 aria-controls="offcanvasNavbar">
@@ -72,9 +72,9 @@
         <div class="col-auto col-md-2 col-lg-2 px-sm-2 px-0 bg-dark d-none d-md-block">
             <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
                 <a href="@Url.Action("Default","Adm")"
-                    class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-center text-white text-decoration-none">
-                    <img src="@Url.Content("~/images/icon/Logo.png")" alt="Repara Tudo" class="img-fluid"
-                        style="max-width: 100px;" />
+                    class="d-flex align-items-center mb-md-0 me-md-auto text-center text-white text-decoration-none">
+                    <img src="@Url.Content("~/images/icon/ReparaTudo.png")" alt="Repara Tudo" class="img-fluid"
+                        style="max-width: 150px;" />
                 </a>
                 <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
                     <li class="nav-item">
@@ -152,5 +152,4 @@
     <script src="~/js/_LayoutAdm.js"></script>
     @RenderSection("Scripts", required: false)
 </body>
-
 </html>

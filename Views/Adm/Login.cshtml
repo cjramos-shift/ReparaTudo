@@ -24,13 +24,13 @@
 
                                 <div data-mdb-input-init class="form-outline form-white mb-4">
                                     <input class="form-control form-control-lg" asp-for="Username" />
-                                    <label class="form-label" asp-for="Username"></label>
+                                    <label class="form-label" asp-for="Username"></label><br>
                                     <span asp-validation-for="Username"></span>
                                 </div>
 
                                 <div data-mdb-input-init class="form-outline form-white mb-4">
                                     <input class="form-control form-control-lg" asp-for="Password" type="password" />
-                                    <label class="form-label" asp-for="Password"></label>
+                                    <label class="form-label" asp-for="Password"></label><br>
                                     <span asp-validation-for="Password"></span>
                                 </div>
 
@@ -44,3 +44,17 @@
         </div>
     </section>
 </form>
+
+<!-- Container de Alertas -->
+<div class="alert-container position-fixed top-0 end-0 p-3" style="z-index: 1050; max-width: 400px; width: 100%;">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+</div>
+
+<script src="~/js/_LayoutAdm.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

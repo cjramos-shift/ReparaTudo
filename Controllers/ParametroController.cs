@@ -216,7 +216,7 @@ public class ParametroController : Controller
     {
         if (string.IsNullOrEmpty(descricaoServico))
         {
-            TempData["MensagemErro"] = "A descrição do serviço não pode estar vazia.";
+            TempData["ErrorMessage"] = "A descrição do serviço não pode estar vazia.";
         }
         else
         {
@@ -229,7 +229,7 @@ public class ParametroController : Controller
             _context.SERVICO.Add(novoServico);
             _context.SaveChanges();
 
-            TempData["MensagemSucesso"] = "Serviço cadastrado com sucesso.";
+            TempData["SuccessMessage"] = "Serviço cadastrado com sucesso.";
         }
 
         return RedirectToAction("AdicionaGrupoServico");

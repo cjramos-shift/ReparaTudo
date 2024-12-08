@@ -49,8 +49,6 @@ public class HomeController : Controller
         {
             try
             {
-
-
                 // Formata o CPF para remover caracteres especiais
                 string cpfFormatado = Regex.Replace(model.cpf, @"\D", "");
 
@@ -165,10 +163,16 @@ public class HomeController : Controller
                 _context.OCORRENCIA_HISTORICO.Add(ocorrenciaHistorico);
                 _context.SaveChanges();
 
-                // return Json(new { success = true, message = "Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato." });
-                ModelState.AddModelError(string.Empty, "Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato.");
-                ViewData["ValidationClass"] = "text-success";
-                return View("Sucesso");
+                TempData["SuccessMessage"] = "Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato.";
+
+                // Processamento bem-sucedido
+                // return Json(new
+                // {
+                //     success = true,
+                //     message = "Orçamento solicitado com sucesso! Em breve nossos técnicos entrarão em contato."
+                // });
+
+                return View("Index");
             }
             catch (Exception ex)
             {
@@ -177,22 +181,33 @@ public class HomeController : Controller
                     Codigo = ex.Source,
                     Descricao = ex.Message,
                     Tipo = 2,
-                    Url = "Home\\SolicitaOrcamento"
+                    Url = "Home/SolicitaOrcamento"
                 };
 
                 _context.SalvaLog(erro);
 
-                ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
-                ViewData["ValidationClass"] = "text-danger";
-                return View("Sucesso");
+                TempData["ErrorMessage"] = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.";
+
+                // return Json(new
+                // {
+                //     success = false,
+                //     message = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco."
+                // });
+
+                return PartialView("_SolicitaOrcamento", model);
             }
         }
         else
         {
-            // return Json(new { success = false, message = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco." });
-            ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
-            ViewData["ValidationClass"] = "text-danger";
-            return View("Sucesso");
+            TempData["ErrorMessage"] = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.";
+
+            // return Json(new
+            // {
+            //     success = false,
+            //     message = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco."
+            // });
+
+            return View("_SolicitaOrcamento", model);
         }
     }
 

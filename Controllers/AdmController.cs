@@ -127,12 +127,18 @@ public class AdmController : Controller
             await _context.SaveChangesAsync();
 
             // Redireciona para uma página ou exibe uma mensagem de sucesso
-            // return RedirectToAction("Cliente", new { id = model.ClienteId });
-            return Json(new { success = true, message = "Cliente atualizado com sucesso." });
+            TempData["SuccessMessage"] = "Cliente alterado com sucesso!";
+
+            return RedirectToAction("Cliente", new { id = model.ClienteId });
+            // return Json(new { success = true, message = "Cliente atualizado com sucesso." });
         }
         catch (Exception ex)
         {
-            return Json(new { success = false, message = "O sistema não conseguiu atualizar as informações." });
+            TempData["ErrorMessage"] = "ERRO! \nO sistema não conseguiu atualizar as informações.";
+
+            return RedirectToAction("Cliente", new { id = model.ClienteId });
+            
+            // return Json(new { success = false, message = "ERRO! \nO sistema não conseguiu atualizar as informações." });
         }
     }
 
@@ -214,7 +220,7 @@ public class AdmController : Controller
             {
                 Descricao = $"O Objeto 'ocorrencia' está vazio. ID da ocorrência: {id}",
                 Tipo = 2,
-                Url = "Ocorrencia\\ID"
+                Url = "Ocorrencia/ID"
             };
 
             _context.SalvaLog(erro);
@@ -290,6 +296,7 @@ public class AdmController : Controller
             catch (Exception ex)
             {
                 TempData["ErrorMessage"] = "O sistema não conseguiu atualizar as informações.";
+
                 var erro = new Log
                 {
                     Codigo = "500",
@@ -306,17 +313,17 @@ public class AdmController : Controller
         else
         {
             TempData["ErrorMessage"] = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.";
-            ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.");
             return Json(new { success = false, message = "Campos preenchidos de forma incorreta." });
         }
     }
 
+    [Authorize]
     public IActionResult Contrato()
     {
         return View();
     }
 
-    [HttpPost]
+    [HttpPost, Authorize]
     public IActionResult GerarPDF([FromBody] Contrato contrato)
     {
         if (contrato == null || string.IsNullOrEmpty(contrato.Assinatura))
@@ -347,7 +354,7 @@ public class AdmController : Controller
         return File(pdfBytes, "application/pdf", "ContratoServico.pdf");
     }
 
-    [HttpPost]
+    [HttpPost, Authorize]
     public IActionResult GerarPDF2([FromBody] Contrato contrato)
     {
         if (contrato == null || string.IsNullOrEmpty(contrato.Assinatura))
@@ -404,7 +411,6 @@ public class AdmController : Controller
             if (usuario == null)
             {
                 TempData["ErrorMessage"] = "Credenciais inválidas!";
-                ModelState.AddModelError(string.Empty, "Credenciais inválidas");
                 return View(model);
             }
 
@@ -413,7 +419,6 @@ public class AdmController : Controller
             if (!senhaValida)
             {
                 TempData["ErrorMessage"] = "Credenciais inválidas!";
-                ModelState.AddModelError(string.Empty, "Credenciais inválidas");
                 return View(model);
             }
 
@@ -422,7 +427,6 @@ public class AdmController : Controller
             if (usuarioPerfil == null)
             {
                 TempData["ErrorMessage"] = "Usuário contém erros no cadastro!";
-                ModelState.AddModelError(string.Empty, "Usuário contém erros no cadastro!");
                 return View(model);
             }
 

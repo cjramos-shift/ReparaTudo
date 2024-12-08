@@ -16,7 +16,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(
         builder.Configuration.GetConnectionString("MySqlConnection"),
-        new MySqlServerVersion(new Version(8, 0, 39)) // Versão do MySQL
+        new MySqlServerVersion(new Version(8, 0, 40)) // Versão do MySQL
     )
 );
 

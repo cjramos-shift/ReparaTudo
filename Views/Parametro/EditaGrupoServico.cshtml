@@ -5,10 +5,12 @@
     ViewBag.Title = "Grupo e Serviço";
 }
 
-<h2>Editar Grupo e Serviço</h2>
+<a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
 
-@using (Html.BeginForm("SalvaGrupoServico", "Parametro", FormMethod.Post))
+@using (Html.BeginForm("SalvaGrupoServico", "Parametro", FormMethod.Post, new { @class = "container mt-4" }))
 {
+    <h2>Editar Grupo e Serviço</h2>
+
     @Html.HiddenFor(model => model.Id)
 
     <div class="form-group">
@@ -18,7 +20,7 @@
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.GrupoAtivo, "Serviço Ativo")
+        @Html.LabelFor(model => model.GrupoAtivo, "Grupo Ativo")
         @Html.CheckBoxFor(model => model.GrupoAtivo, new { @class = "form-check-input" })
         @Html.ValidationMessageFor(model => model.GrupoAtivo, "", new { @class = "text-danger" })
     </div>
@@ -35,6 +37,12 @@
         @Html.ValidationMessageFor(model => model.ServicoAtivo, "", new { @class = "text-danger" })
     </div>
 
-    <button type="submit" class="btn btn-orcamento">Salvar</button>
-    <a href="@Url.Action("ListaParametros", "Parametro")" class="btn btn-secondary">Voltar</a>
+    
+    <div class="container py-3">
+        <div class="row">
+            <div class="col-12 text-end">
+                <button type="submit" class="btn btn-orcamento">Salvar</button>
+            </div>
+        </div>
+    </div>    
 }
