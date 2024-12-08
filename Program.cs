@@ -4,6 +4,7 @@ using DinkToPdf;
 using DinkToPdf.Contracts;
 // using Minio;
 using ReparaTudo;
+using QuestPDF.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +53,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddSingleton<IConverter, SynchronizedConverter>(
     provider => new SynchronizedConverter(new PdfTools())
 );
+
+// Configurar a licença QuestPDF
+QuestPDF.Settings.License = LicenseType.Community;
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

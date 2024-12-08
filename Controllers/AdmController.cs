@@ -317,7 +317,7 @@ public class AdmController : Controller
     }
 
     [HttpPost]
-    public IActionResult GerarPDF(Contrato contrato)
+    public IActionResult GerarPDF([FromBody] Contrato contrato)
     {
         if (contrato == null || string.IsNullOrEmpty(contrato.Assinatura))
         {
