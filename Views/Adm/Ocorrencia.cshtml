@@ -188,20 +188,18 @@
            </div>
         </div>
         
-        <form enctype="multipart/form-data">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <input type="hidden" id="ocorrenciaId" name="ocorrenciaId" value="@Model.IdOcorrencia" />
-                    <div class="mb-3">
-                        <label for="arquivos" class="form-label">Selecione os arquivos</label>
-                        <input type="file" name="arquivos" multiple class="form-control" id="arquivos" />
-                    </div>
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <input type="hidden" id="ocorrenciaId" value="@Model.IdOcorrencia" />
+                <div class="mb-3">
+                    <label for="arquivos" class="form-label">Selecione os arquivos</label>
+                    <input type="file" multiple class="form-control" id="arquivos" />
                 </div>
-                <div class="col-md-4 d-flex align-items-center">
-                    <button type="button" id="btnSalvaAnexo" class="btn btn-orcamento">Salvar anexo</button>
-                </div>
-            </div>        
-        </form>
+            </div>
+            <div class="col-md-4 d-flex align-items-center">
+                <button type="button" id="btnSalvaAnexo" class="btn btn-orcamento">Salvar anexo</button>
+            </div>
+        </div>
 
         <div class="input-group">
             <span class="input-group-text">Comentário</span>

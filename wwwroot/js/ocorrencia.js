@@ -16,13 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (response.ok) {
                 const result = await response.json(); // Assumindo que o controller retorna JSON
                 if (result.success) {
-                    alert(result.message); // Substitua por um toast ou mensagem visual
+                    //alert(result.message); // Substitua por um toast ou mensagem visual
                     location.reload();  // Recarrega a página inteira
-                } else {
-                    alert("Erro ao salvar a ocorrência: " + result.message);
                 }
-            } else {
-                alert("Erro na requisição: " + response.statusText);
             }
         } catch (error) {
             alert("Erro inesperado: " + error.message);
@@ -53,14 +49,14 @@ document.getElementById("btnSalvaAnexo").addEventListener("click", function () {
         body: formData
     }).then(response => {
         if (response.ok) {
-            location.reload();
             return response.json();
         } else {
             throw new Error("Erro ao enviar arquivos.");
         }
     }).then(data => {
-        console.log("Sucesso:", data);
-        alert("Arquivos enviados com sucesso!");
+        // console.log("Sucesso:", data);
+        // alert("Arquivos enviados com sucesso!");
+        location.reload(); // Recarrega a página após o sucesso
     }).catch(error => {
         console.error("Erro:", error);
         alert("Erro ao enviar os arquivos.");
