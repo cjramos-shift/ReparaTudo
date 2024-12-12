@@ -65,7 +65,8 @@ public class HomeController : Controller
                         CPF = cpfFormatado,
                         Telefone = model.telefone,
                         Celular = model.celular,
-                        Email = model.email
+                        Email = model.email,
+                        DataCriacao = DateTime.Now
                     };
 
                     _context.CLIENTE.Add(cliente);
@@ -111,6 +112,7 @@ public class HomeController : Controller
                         Complemento = model.complemento,
                         Bairro = model.bairro,
                         Numero = model.numero,
+                        DataCriacao = DateTime.Now,
                         Ativo = true
                     };
 
@@ -136,7 +138,8 @@ public class HomeController : Controller
                 var ocorrencia = new Ocorrencia
                 {
                     IdStatus = 1,
-                    IdEnderecoCliente = idEnderecoCliente
+                    IdEnderecoCliente = idEnderecoCliente,
+                    DataCriacao = DateTime.Now
                 };
 
                 _context.OCORRENCIA.Add(ocorrencia);
@@ -178,7 +181,7 @@ public class HomeController : Controller
             {
                 var erro = new Log
                 {
-                    Codigo = ex.Source,
+                    Codigo = "",
                     Descricao = ex.Message,
                     Tipo = 2,
                     Url = "Home/SolicitaOrcamento"

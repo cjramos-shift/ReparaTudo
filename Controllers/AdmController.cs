@@ -261,7 +261,8 @@ public class AdmController : Controller
                 {
                     Grupo = ocorrencia.IdGrupo,
                     Servico = ocorrencia.IdServico,
-                    Descricao = ocorrencia.HistoricoDescricao
+                    Descricao = ocorrencia.HistoricoDescricao,
+                    DataCriacao = DateTime.Now
                 };
 
                 _context.HISTORICO.Add(historico);
@@ -300,7 +301,7 @@ public class AdmController : Controller
                 var erro = new Log
                 {
                     Codigo = "500",
-                    Descricao = ex.InnerException.Message,
+                    Descricao = ex.Message,
                     Tipo = 2,
                     Url = "SalvaOcorrencia\\OcorrenciaViewModel"
                 };
