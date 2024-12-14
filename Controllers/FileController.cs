@@ -107,6 +107,15 @@ public class FileController : Controller
 
             if (!System.IO.File.Exists(filePath))
             {
+                var erro = new Log
+                {
+                    Descricao = $"O arquivo {fileName}, da pasta {filePath} não foi encontrado.",
+                    Tipo = 2,
+                    Url = "File/Download"
+                };
+
+                _context.SalvaLog(erro);
+
                 return NotFound($"O arquivo {fileName} não foi encontrado.");
             }
 
