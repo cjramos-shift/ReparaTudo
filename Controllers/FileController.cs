@@ -99,11 +99,11 @@ public class FileController : Controller
 
     // Action para realizar o download de um arquivo
     [HttpGet, Authorize]
-    public async Task<IActionResult> Download(string fileName)
+    public async Task<IActionResult> Download(string fileName, string ocorrencia)
     {
         try
         {
-            string filePath = Path.Combine(_baseDirectory, fileName);
+            string filePath = Path.Combine(_baseDirectory, ocorrencia, fileName);
 
             if (!System.IO.File.Exists(filePath))
             {
