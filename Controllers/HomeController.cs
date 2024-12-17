@@ -66,7 +66,8 @@ public class HomeController : Controller
                         Telefone = model.telefone,
                         Celular = model.celular,
                         Email = model.email,
-                        DataCriacao = DateTime.Now
+                        DataCriacao = DateTime.Now,
+                        Ativo = true
                     };
 
                     _context.CLIENTE.Add(cliente);
