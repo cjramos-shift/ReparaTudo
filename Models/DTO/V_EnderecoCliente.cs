@@ -12,7 +12,7 @@ public class V_EnderecoCliente
     public string Cpf { get; set; }
     public string? Telefone { get; set; }
     public string Celular { get; set; }
-    public string Email { get; set; }
+    public string? Email { get; set; }
     public bool Ativo { get; set; }
     public DateTime DataCriacaoCliente { get; set; }
     public string Cep { get; set; }

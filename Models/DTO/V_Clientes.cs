@@ -11,7 +11,7 @@ public class V_Clientes
     public string Cpf { get; set; }
     public string? Telefone { get; set; }
     public string Celular { get; set; }
-    public string Email { get; set; }
+    public string? Email { get; set; }
     public bool Ativo { get; set; }
     public DateTime DataCriacao { get; set; }
 }
