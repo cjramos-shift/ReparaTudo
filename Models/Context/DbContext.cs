@@ -76,7 +76,7 @@ namespace ReparaTudo
             {
                 var erro = new Log
                 {
-                    Codigo = ex.Source,
+                    Codigo = "",
                     Descricao = ex.Message,
                     Tipo = 2,
                     Url = "BuscarOcorrenciasPorId"
