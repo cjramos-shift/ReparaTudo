@@ -149,7 +149,8 @@ public class HomeController : Controller
 
                 var historico = new Historico
                 {
-                    Descricao = model.descricao
+                    Descricao = model.descricao,
+                    DataCriacao = DateTime.Now
                 };
 
                 _context.HISTORICO.Add(historico);
