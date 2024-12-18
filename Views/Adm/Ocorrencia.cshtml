@@ -17,20 +17,19 @@
         <div class="col-md-6">
             <label for="IdStatus">Status</label>
             @Html.DropDownListFor(model => model.IdStatus, ViewBag.Status as SelectList, "Selecione", new
-                {
-                    @class = "form-select"
-                })
+            {
+                @class = "form-select"
+            })
+            @* @Html.ValidationMessageFor(model => model.IdStatus, null, new { @class = "text-danger" }) *@
         </div>
-        @Html.ValidationMessageFor(model => model.IdStatus, null, new { @class = "text-danger" })
-
         <div class="col-md-6">
             <label for="DataCriacao">Data de Abertura</label>
             @Html.TextBox("DataCriacao", Model.DataCriacao.ToString("yyyy-MM-ddTHH:mm"), new
-                {
-                    @class = "form-control",
-                    @type = "datetime-local",
-                    @readonly = "readonly"
-                })            
+            {
+                @class = "form-control",
+                @type = "datetime-local",
+                @readonly = "readonly"
+            })            
         </div>
 
     </div>
@@ -39,32 +38,31 @@
         <div class="col-md-4">
             <label for="idResponsavel">Responsável</label>
             @Html.DropDownListFor(model => model.IdResponsavel, ViewBag.Responsaveis as SelectList, "Selecione", new
-                {
-                    @class = "form-select"
-                })
+            {
+                @class = "form-select"
+            })
+            @* @Html.ValidationMessageFor(model => model.IdGrupo, "É necessário selecionar um responsável ao menos.", new { @class = "text-danger" }) *@
         </div>
-        
+
         <div class="col-md-4">
             <label for="dropGrupo">Grupo</label>
             @Html.DropDownListFor(model => model.IdGrupo, ViewBag.Grupos as SelectList, new
-                {
-                    @class = "form-select",
-                    @id = "dropGrupo"
-                })            
+            {
+                @class = "form-select",
+                @id = "dropGrupo"
+            })
+            @Html.ValidationMessageFor(model => model.IdGrupo, "É necessário selecionar um grupo ao menos.", new { @class = "text-danger" })
         </div>
         
-        @Html.ValidationMessageFor(model => model.IdGrupo, null, new { @class = "text-danger" })
-
         <div class="col-md-4">
             <label for="dropServico">Serviço</label>
             @Html.DropDownListFor(model => model.IdServico, ViewBag.Servicos as SelectList, "Selecione", new
-                {
-                    @class = "form-select",
-                    @id = "dropServico"
-                })
+            {
+                @class = "form-select",
+                @id = "dropServico"
+            })
+            @Html.ValidationMessageFor(model => model.IdServico,  "É necessário selecionar um serviço ao menos.", new { @class = "text-danger" })
         </div>
-
-        @Html.ValidationMessageFor(model => model.IdServico, null, new { @class = "text-danger" })
     </div>
 
     <div class="row row-cols-3">
