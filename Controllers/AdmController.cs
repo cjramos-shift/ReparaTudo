@@ -296,7 +296,7 @@ public class AdmController : Controller
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = "O sistema não conseguiu atualizar as informações.";
+                TempData["ErrorMessage"] = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.";
 
                 var erro = new Log
                 {
@@ -313,7 +313,7 @@ public class AdmController : Controller
         }
         else
         {
-            TempData["ErrorMessage"] = "Ocorreu um erro ao salvar suas informações, verifique os campos preenchidos e tente novamente. \nCaso o erro persista, entre em contato conosco.";
+            TempData["ErrorMessage"] = "Verifique os campos, alguns deles são obrigatórios e devem ser preenchidos.";
             return Json(new { success = false, message = "Campos preenchidos de forma incorreta." });
         }
     }
