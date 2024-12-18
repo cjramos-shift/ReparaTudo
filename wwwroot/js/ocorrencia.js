@@ -15,10 +15,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (response.ok) {
                 const result = await response.json(); // Assumindo que o controller retorna JSON
-                if (result.success) {
-                    //alert(result.message); // Substitua por um toast ou mensagem visual
-                    location.reload();  // Recarrega a página inteira
-                }
+                // if (result.success) {
+                //     //alert(result.message); // Substitua por um toast ou mensagem visual
+                //     location.reload();  // Recarrega a página inteira
+                // }
+                location.reload();
             }
         } catch (error) {
             alert("Erro inesperado: " + error.message);
